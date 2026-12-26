@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#f5f7fb" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>SmartPoint PDV - Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="dash.css?v=2.2.2">
+  <script src="/config.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div id="menuBackdrop" class="menu-backdrop"></div>
+
+  <div class="app-shell">
+    <aside id="sidebar" class="sidebar">
+      <div class="brand-row">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M6 3h8a4 4 0 0 1 4 4v11H9a3 3 0 0 1-3-3V3Z"/><path d="M10 8h9M10 12h6M10 16h4"/></svg>
+          </span>
+          <span class="brand-copy"><strong>SmartPoint</strong><small>Commerce OS</small></span>
+        </div>
+        <button id="sidebarCollapseBtn" class="sidebar-collapse" type="button" aria-label="Recolher menu" title="Recolher menu">
+          <svg viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg>
+        </button>
+      </div>
+
+      <button class="workspace-switcher" type="button">
+        <span class="workspace-avatar">SP</span>
+        <span class="workspace-copy"><strong>Meu estabelecimento</strong><small>Ambiente principal</small></span>
+        <svg viewBox="0 0 24 24"><path d="m8 10 4 4 4-4"/></svg>
+      </button>
+
+      <nav aria-label="Navegação principal">
+        <span class="nav-section-label">Operação</span>
+        <a class="nav-link active" data-view="dashboard">
+          <span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M4 13h6V4H4v9Zm10 7h6V11h-6v9ZM4 20h6v-3H4v3Zm10-13h6V4h-6v3Z"/></svg></span>
+          <span class="nav-label">Visão geral</span>
+        </a>
+        <a class="nav-link" data-view="produtos">
+          <span class="nav-icon"><svg viewBox="0 0 24 24"><path d="m4 7 8-4 8 4-8 4-8-4Z"/><path d="m4 7 8 4 8-4v10l-8 4-8-4V7Z"/></svg></span>
+          <span class="nav-label">Produtos</span>
+        </a>
+        <a class="nav-link" data-view="pedidos">
+          <span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M6 4h12l1 17-7-3-7 3L6 4Z"/><path d="M9 8h6M9 12h6"/></svg></span>
+          <span class="nav-label">Pedidos</span>
+        </a>
+        <a class="nav-link" data-view="clientes">
+          <span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M16 20v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"/><circle cx="9.5" cy="7" r="4"/><path d="M17 11a4 4 0 0 1 4 4v2"/></svg></span>
+          <span class="nav-label">Clientes</span>
+        </a>
+
+        <span class="nav-section-label">Experiência digital</span>
+        <a class="nav-link" data-view="builder">
+          <span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M4 5h16v12H4z"/><path d="M8 21h8M12 17v4M8 9h8M8 13h5"/></svg></span>
+          <span class="nav-label">Loja ao vivo</span>
+        </a>
+        <a class="nav-link" data-view="pages">
+          <span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h7"/></svg></span>
+          <span class="nav-label">Páginas</span>
+        </a>
+        <a class="nav-link" data-view="config">
+          <span class="nav-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a2 2 0 0 0 .4 2.2l.1.1-2.6 2.6-.1-.1a2 2 0 0 0-2.2-.4 2 2 0 0 0-1.2 1.8V21h-3.6v-.2A2 2 0 0 0 9 19a2 2 0 0 0-2.2.4l-.1.1-2.6-2.6.1-.1A2 2 0 0 0 4.6 15a2 2 0 0 0-1.8-1.2H3v-3.6h.2A2 2 0 0 0 5 9a2 2 0 0 0-.4-2.2l-.1-.1 2.6-2.6.1.1A2 2 0 0 0 9 4.6a2 2 0 0 0 1.2-1.8V3h3.6v.2A2 2 0 0 0 15 5a2 2 0 0 0 2.2-.4l.1-.1 2.6 2.6-.1.1a2 2 0 0 0-.4 2.2 2 2 0 0 0 1.8 1.2h.2v3.6h-.2A2 2 0 0 0 19.4 15Z"/></svg></span>
+          <span class="nav-label">Configurações</span>
+        </a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="system-state"><span></span><div><strong>Sistema operacional</strong><small>Todos os serviços online</small></div></div>
+        <button id="logoutBtn" class="btn-ghost sidebar-logout" title="Sair">
+          <svg viewBox="0 0 24 24"><path d="M10 5H5v14h5M14 8l4 4-4 4M8 12h10"/></svg>
+          <span>Sair</span>
+        </button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-context">
+          <button id="menuBtn" class="btn-ghost mobile-only" aria-label="Abrir menu">
+            <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+          <div>
+            <div class="breadcrumb"><span>SmartPoint</span><i></i><strong id="pageBreadcrumb">Visão geral</strong></div>
+            <h1 id="pageTitle" class="page-title">Visão geral</h1>
+          </div>
+        </div>
+        <label class="global-search" for="globalSearch">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg>
+          <input id="globalSearch" type="search" placeholder="Buscar no painel..." autocomplete="off">
+          <kbd>⌘ K</kbd>
+        </label>
+        <div class="topbar-actions">
+          <button class="topbar-icon-button" type="button" aria-label="Notificações">
+            <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4"/></svg>
+            <span></span>
+          </button>
+          <div class="user">
+            <span class="user-avatar">SP</span>
+            <span class="user-copy"><strong>Administrador</strong><small id="userEmail">—</small></span>
+            <svg viewBox="0 0 24 24"><path d="m8 10 4 4 4-4"/></svg>
+          </div>
+        </div>
+      </header>
+
+      <section id="views">
+        <div id="authView" class="view auth-view hidden">
+          <div class="auth-card fade-in">
+            <h2>Entrar no Painel</h2>
+            <form id="loginForm">
+              <input id="email" type="email" placeholder="E-mail" required autocomplete="email" />
+              <input id="password" type="password" placeholder="Senha" required autocomplete="current-password" />
+              <button type="submit" class="btn">Entrar</button>
+            </form>
+
+            <div class="auth-row">
+              <a id="showRegister">Criar conta</a>
+              <a id="showReset">Esqueci a senha</a>
+            </div>
+
+            <form id="registerForm" class="hidden">
+              <input id="regEmail" type="email" placeholder="E-mail" required autocomplete="email" />
+              <input id="regPassword" type="password" placeholder="Senha (≥6)" required autocomplete="new-password" />
+              <button type="submit" class="btn">Criar conta</button>
+              <button id="cancelRegister" class="btn-ghost" type="button">Cancelar</button>
+            </form>
+
+            <form id="resetForm" class="hidden">
+              <input id="resetEmail" type="email" placeholder="E-mail para reset" required autocomplete="email" />
+              <button id="resetSend" class="btn">Enviar e-mail</button>
+              <button id="cancelReset" class="btn-ghost" type="button">Cancelar</button>
+            </form>
+
+            <div id="authMsg" class="small muted"></div>
+          </div>
+        </div>
+
+        <div id="dashboardView" class="view dashboard-view hidden">
+          <header class="dashboard-hero fade-in">
+            <div>
+              <span class="dashboard-eyebrow">Visão geral do negócio</span>
+              <h2>Seu estabelecimento, em tempo real</h2>
+              <p>Acompanhe vendas, pedidos, estoque e operação em uma única tela.</p>
+            </div>
+            <div class="dashboard-hero-actions">
+              <span id="dashboardUpdatedAt" class="dashboard-updated">Aguardando atualização</span>
+              <button id="dashboardRefreshBtn" class="btn-ghost dashboard-refresh" type="button">↻ Atualizar</button>
+            </div>
+          </header>
+
+          <section class="dashboard-metrics fade-in" aria-label="Indicadores principais">
+            <article class="metric-card metric-card-primary">
+              <div class="metric-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2v20M17 6.5c-1.2-1-2.8-1.5-5-1.5-2.8 0-4.5 1.3-4.5 3.3 0 5 9.5 1.8 9.5 6.9 0 2.2-1.9 3.8-5 3.8-2.3 0-4.3-.7-5.7-2"/></svg></div>
+              <div class="metric-copy">
+                <span>Vendas hoje</span>
+                <strong id="vendasHoje">R$ 0,00</strong>
+                <small id="salesTrend">Sem comparação</small>
+              </div>
+            </article>
+            <article class="metric-card">
+              <div class="metric-icon metric-icon-blue" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8 8h8M8 12h5M8 16h3"/></svg></div>
+              <div class="metric-copy">
+                <span>Vendas concluídas</span>
+                <strong id="salesCountToday">0</strong>
+                <small id="cancelledToday">0 cancelamentos</small>
+              </div>
+            </article>
+            <article class="metric-card">
+              <div class="metric-icon metric-icon-amber" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19 19 5M9 5h10v10"/></svg></div>
+              <div class="metric-copy">
+                <span>Ticket médio</span>
+                <strong id="ticketAverage">R$ 0,00</strong>
+                <small>Valor médio por venda</small>
+              </div>
+            </article>
+            <article class="metric-card">
+              <div class="metric-icon metric-icon-violet" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4h12l1 17-7-3-7 3L6 4Z"/><path d="M9 9h6M9 13h6"/></svg></div>
+              <div class="metric-copy">
+                <span>Pedidos hoje</span>
+                <strong id="pedidosCount">0</strong>
+                <small id="ordersTrend">Sem comparação</small>
+              </div>
+            </article>
+            <article class="metric-card">
+              <div class="metric-icon metric-icon-cyan" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16 20v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"/><circle cx="9.5" cy="7" r="4"/><path d="M17 11a4 4 0 0 1 4 4v2"/></svg></div>
+              <div class="metric-copy">
+                <span>Clientes</span>
+                <strong id="clientesCount">0</strong>
+                <small>Base cadastrada</small>
+              </div>
+            </article>
+            <article class="metric-card">
+              <div class="metric-icon metric-icon-slate" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h16v12H4zM8 7V4h8v3M8 13h8"/></svg></div>
+              <div class="metric-copy">
+                <span>Caixa atual</span>
+                <strong id="cashCurrent">Fechado</strong>
+                <small id="cashStatus">Abra o caixa para vender</small>
+              </div>
+            </article>
+          </section>
+
+          <section class="dashboard-grid dashboard-grid-main">
+            <article class="panel dashboard-chart-panel fade-in">
+              <div class="panel-header">
+                <div>
+                  <span class="panel-kicker">Desempenho</span>
+                  <h2>Vendas nos últimos 7 dias</h2>
+                </div>
+                <div class="chart-summary">
+                  <span>Total no período</span>
+                  <strong id="weeklyTotal">R$ 0,00</strong>
+                </div>
+              </div>
+              <div class="canvas-wrap dashboard-sales-canvas">
+                <canvas id="salesChart"></canvas>
+              </div>
+              <div class="chart-footnotes">
+                <div><span>Média diária</span><strong id="weeklyAverage">R$ 0,00</strong></div>
+                <div><span>Melhor dia</span><strong id="weeklyBestDay">—</strong></div>
+                <div><span>Produtos ativos</span><strong id="activeProducts">0</strong></div>
+              </div>
+            </article>
+
+            <article class="panel dashboard-payment-panel fade-in">
+              <div class="panel-header">
+                <div>
+                  <span class="panel-kicker">Recebimentos</span>
+                  <h2>Formas de pagamento</h2>
+                </div>
+              </div>
+              <div class="payment-chart-layout">
+                <div class="payment-canvas-wrap"><canvas id="paymentsChart"></canvas></div>
+                <ul id="paymentLegend" class="payment-legend"></ul>
+              </div>
+            </article>
+          </section>
+
+          <section class="dashboard-grid dashboard-grid-details">
+            <article class="panel fade-in">
+              <div class="panel-header">
+                <div>
+                  <span class="panel-kicker">Ranking semanal</span>
+                  <h2>Produtos mais vendidos</h2>
+                </div>
+                <button class="text-action" type="button" data-dashboard-view="produtos">Ver análise</button>
+              </div>
+              <ul id="dashboardTopProducts" class="dashboard-ranking"></ul>
+            </article>
+
+            <article class="panel fade-in">
+              <div class="panel-header">
+                <div>
+                  <span class="panel-kicker">Operação</span>
+                  <h2>Alertas e oportunidades</h2>
+                </div>
+                <span id="alertsCount" class="count-badge">0</span>
+              </div>
+              <ul id="dashboardAlerts" class="dashboard-alerts"></ul>
+            </article>
+          </section>
+
+          <section class="panel fade-in">
+            <div class="panel-header">
+              <div>
+                <span class="panel-kicker">Últimas movimentações</span>
+                <h2>Pedidos recentes</h2>
+              </div>
+              <button class="text-action" type="button" data-dashboard-view="pedidos">Ver pedidos</button>
+            </div>
+            <ul id="recentOrders" class="recent-orders"></ul>
+          </section>
+
+          <section class="dashboard-quick-actions fade-in" aria-label="Ações rápidas">
+            <button type="button" data-dashboard-view="builder"><span>✦</span><strong>Editar loja</strong><small>Personalize sua vitrine</small></button>
+            <button type="button" data-dashboard-view="produtos"><span>＋</span><strong>Produtos</strong><small>Confira o desempenho</small></button>
+            <button type="button" data-dashboard-view="pages"><span>▤</span><strong>Páginas</strong><small>Crie conteúdo para a loja</small></button>
+          </section>
+        </div>
+
+        <div id="produtosView" class="view hidden">
+          <section class="panel fade-in">
+            <div class="panel-header">
+              <h2>Produtos Mais Vendidos</h2>
+              <div class="toolbar">
+                <div class="form-inline">
+                  <label for="topProductsDateFilter">Período:</label>
+                  <select id="topProductsDateFilter" class="input-styled">
+                    <option value="all_time">Desde o início</option>
+                    <option value="this_month">Este Mês</option>
+                    <option value="last_7_days">Últimos 7 dias</option>
+                    <option value="today">Hoje</option>
+                  </select>
+                </div>
+
+                <div class="form-inline">
+                  <label for="topProductsSort">Ordenar por:</label>
+                  <select id="topProductsSort" class="input-styled">
+                    <option value="revenue">Maior Valor (R$)</option>
+                    <option value="quantity">Maior Quantidade</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+            <ul id="topProductsList" class="list product-list">
+              <li class="list-item">
+                <div class="product-name">Pizza Margherita</div>
+                <div class="product-stats">
+                  <div class="muted">45 vendidos</div>
+                  <div><strong>R$ 1.350,00</strong></div>
+                </div>
+              </li>
+              <li class="list-item">
+                <div class="product-name">Hambúrguer Artesanal</div>
+                <div class="product-stats">
+                  <div class="muted">38 vendidos</div>
+                  <div><strong>R$ 950,00</strong></div>
+                </div>
+              </li>
+              <li class="list-item">
+                <div class="product-name">Batata Frita Premium</div>
+                <div class="product-stats">
+                  <div class="muted">52 vendidos</div>
+                  <div><strong>R$ 624,00</strong></div>
+                </div>
+              </li>
+            </ul>
+          </section>
+        </div>
+
+        <div id="pedidosView" class="view hidden">
+          <div class="panel fade-in">
+            <h2>Gestão de Pedidos</h2>
+            <p class="muted">Funcionalidade em desenvolvimento...</p>
+          </div>
+        </div>
+
+        <div id="clientesView" class="view hidden">
+          <div class="panel fade-in">
+            <h2>Base de Clientes</h2>
+            <p class="muted">Funcionalidade em desenvolvimento...</p>
+          </div>
+        </div>
+
+        <div id="configView" class="view hidden">
+            <div class="panel fade-in">
+                <h2>Configurações do Sistema</h2>
+                <p class="muted">Funcionalidade em desenvolvimento...</p>
+            </div>
+
+            <div class="panel fade-in" style="animation-delay: 0.1s;">
+                <h2>Personalização Avançada (CSS)</h2>
+                <p class="muted">
+                    Adicione seu próprio código CSS aqui para customizar completamente a aparência do seu cardápio online.
+                    <br>
+                    <strong>Atenção:</strong> Regras de CSS mal formatadas podem quebrar o layout do seu cardápio.
+                </p>
+
+                <div class="form-group" style="margin-top: 16px;">
+                    <label for="customCssEditor" style="font-weight: 600; font-size: 14px; margin-bottom: 8px;">Editor de CSS Customizado</label>
+                    <textarea
+                        id="customCssEditor"
+                        class="input-styled"
+                        style="width: 100%; min-height: 300px; font-family: 'Courier New', Courier, monospace; line-height: 1.5; background: rgba(0,0,0,0.1); padding: 12px;"
+                        placeholder="/* Exemplo: Altera a cor do nome dos produtos */&#10;.product-card h3 {&#10;  color: #5de0c6;&#10;}"></textarea>
+                </div>
+
+                <button id="saveCssBtn" class="btn" style="width: auto; padding: 10px 20px; margin-top: 12px;">Salvar CSS</button>
+                <div id="cssSaveStatus" class="small muted" style="margin-top: 8px;"></div>
+            </div>
+        </div>
+
+        <div id="pagesView" class="view hidden">
+          <section class="panel fade-in">
+            <div class="panel-header">
+              <h2>Criador de páginas</h2>
+              <button id="newPageBtn" class="btn-ghost" type="button">Nova página</button>
+            </div>
+            <div class="pages-layout">
+              <div class="pages-list">
+                <div class="pages-list-header">
+                  <span>Páginas</span>
+                  <span id="pagesCount" class="small muted">0</span>
+                </div>
+                <ul id="pagesList" class="pages-items"></ul>
+                <div id="pagesEmpty" class="small muted">Nenhuma página criada.</div>
+              </div>
+              <div class="pages-editor">
+                <label for="pageTitleInput" class="pages-label">Título da página</label>
+                <input id="pageTitleInput" class="input-styled" placeholder="Ex: Sobre a loja">
+
+                <label for="pageSlug" class="pages-label">URL (slug)</label>
+                <input id="pageSlug" class="input-styled" placeholder="ex: sobre">
+                <div class="pages-preview small muted">URL: <a id="pagePreviewLink" href="#" target="_blank" rel="noopener">—</a></div>
+
+                <label for="pageFavicon" class="pages-label">Favicon (URL)</label>
+                <input id="pageFavicon" class="input-styled" placeholder="https://.../favicon.png">
+
+                <label for="pageHtml" class="pages-label">HTML da página</label>
+                <textarea id="pageHtml" class="input-styled page-html-editor" placeholder="<section>...</section>"></textarea>
+
+                <div class="pages-actions">
+                  <button id="savePageBtn" class="btn" type="button">Salvar página</button>
+                  <button id="deletePageBtn" class="btn-ghost" type="button">Excluir</button>
+                </div>
+                <div id="pagesStatus" class="small muted" style="margin-top:8px;"></div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- ===== Live Builder (Shopify-like) ===== -->
+        <div id="builderView" class="view hidden">
+          <div class="builder-wrap">
+            <aside class="builder-sidebar">
+              <div class="builder-sidebar-head">
+                <div>
+                  <span>Editor visual</span>
+                  <strong>Loja ao vivo</strong>
+                </div>
+                <span id="builderDraftBadge" class="builder-draft-badge is-saved">Salvo</span>
+              </div>
+              <div class="builder-publish-card">
+                <span class="builder-live-dot"></span>
+                <div>
+                  <strong>Prévia sincronizada</strong>
+                  <small id="builderSaveMeta">As alterações aparecem ao vivo.</small>
+                </div>
+              </div>
+
+              <h3 class="builder-title">Seções</h3>
+              <ul id="sectionsList" class="sections-list" aria-label="Ordene as seções">
+                <li class="section-item" draggable="true" data-section="hero"><span class="drag-handle">⋮⋮</span><span class="section-item-label"><small>01</small>Cabeçalho e banner</span><span class="section-move-actions"><button type="button" data-move="-1" aria-label="Mover para cima">↑</button><button type="button" data-move="1" aria-label="Mover para baixo">↓</button></span></li>
+                <li class="section-item" draggable="true" data-section="search"><span class="drag-handle">⋮⋮</span><span class="section-item-label"><small>02</small>Busca</span><span class="section-move-actions"><button type="button" data-move="-1" aria-label="Mover para cima">↑</button><button type="button" data-move="1" aria-label="Mover para baixo">↓</button></span></li>
+                <li class="section-item" draggable="true" data-section="categories"><span class="drag-handle">⋮⋮</span><span class="section-item-label"><small>03</small>Categorias</span><span class="section-move-actions"><button type="button" data-move="-1" aria-label="Mover para cima">↑</button><button type="button" data-move="1" aria-label="Mover para baixo">↓</button></span></li>
+                <li class="section-item" draggable="true" data-section="products"><span class="drag-handle">⋮⋮</span><span class="section-item-label"><small>04</small>Produtos</span><span class="section-move-actions"><button type="button" data-move="-1" aria-label="Mover para cima">↑</button><button type="button" data-move="1" aria-label="Mover para baixo">↓</button></span></li>
+                <li class="section-item" draggable="true" data-section="collections"><span class="drag-handle">⋮⋮</span><span class="section-item-label"><small>05</small>Coleções</span><span class="section-move-actions"><button type="button" data-move="-1" aria-label="Mover para cima">↑</button><button type="button" data-move="1" aria-label="Mover para baixo">↓</button></span></li>
+              </ul>
+
+              <div class="divider"></div>
+
+              <div class="builder-dropdown open" data-builder-dropdown data-default-open>
+                <button class="dropdown-header" type="button">
+                  <span>Visualização e endereço</span>
+                  <span class="chevron"></span>
+                </button>
+                <div class="dropdown-body">
+                  <label class="builder-label" for="previewUrl">Endereço da loja</label>
+                  <input id="previewUrl" class="builder-input" placeholder="https://sualoja.example.test">
+                  <button id="previewLoadBtn" class="btn-ghost builder-inline-button" type="button">Carregar prévia</button>
+                  <p class="small muted builder-help">Use o endereço publicado ou a loja local durante o desenvolvimento.</p>
+                </div>
+              </div>
+
+              <h3 class="builder-title">Visibilidade</h3>
+              <label class="builder-check"><input type="checkbox" id="toggleHero" checked> Mostrar banner</label>
+              <label class="builder-check"><input type="checkbox" id="toggleSearch" checked> Mostrar busca</label>
+              <label class="builder-check"><input type="checkbox" id="toggleCategories" checked> Mostrar categorias</label>
+
+              <div class="divider"></div>
+              <h3 class="builder-title">Tema</h3>
+              <label class="builder-label">Cor primária</label>
+              <input type="color" id="themePrimary" value="#000000" class="builder-input">
+              <label class="builder-label">Texto principal</label>
+              <input type="color" id="themeText" value="#000000" class="builder-input">
+              <label class="builder-label">Cor do topo</label>
+              <input type="color" id="themeHeader" value="#ffffff" class="builder-input">
+
+              <div class="divider"></div>
+              <div class="builder-dropdown" data-builder-dropdown>
+                <button class="dropdown-header" type="button">
+                  <span>Cabeçalho</span>
+                  <span class="chevron"></span>
+                </button>
+                <div class="dropdown-body">
+                  <p class="small muted" style="margin-bottom:10px;">Os textos podem ser alterados diretamente na prévia.</p>
+                  <label class="builder-check"><input type="checkbox" id="headerVisible" data-builder-header-control checked> Mostrar cabeçalho</label>
+                  <label class="builder-check"><input type="checkbox" id="headerSticky" data-builder-header-control checked> Manter fixo ao rolar</label>
+                  <label class="builder-check"><input type="checkbox" id="headerShowTopbar" data-builder-header-control checked> Mostrar barra de anúncio</label>
+                  <label class="builder-check"><input type="checkbox" id="headerShowSearch" data-builder-header-control checked> Mostrar busca</label>
+                  <label class="builder-check"><input type="checkbox" id="headerShowAccount" data-builder-header-control checked> Mostrar conta</label>
+                  <label class="builder-check"><input type="checkbox" id="headerShowCart" data-builder-header-control checked> Mostrar carrinho</label>
+                  <label class="builder-check"><input type="checkbox" id="headerShowMenu" data-builder-header-control checked> Mostrar menu principal</label>
+                  <label class="builder-label" for="headerSearchPlaceholder">Texto da busca</label>
+                  <input id="headerSearchPlaceholder" data-builder-header-control class="builder-input" maxlength="80" placeholder="Buscar produtos...">
+                  <label class="builder-label" for="headerLogoSize">Altura máxima do logo (px)</label>
+                  <input id="headerLogoSize" data-builder-header-control type="number" min="24" max="96" class="builder-input" value="44">
+                  <div class="builder-field-grid">
+                    <div>
+                      <label class="builder-label" for="headerBackground">Fundo</label>
+                      <input type="color" id="headerBackground" data-builder-header-control value="#ffffff" class="builder-input">
+                    </div>
+                    <div>
+                      <label class="builder-label" for="headerTextColor">Texto</label>
+                      <input type="color" id="headerTextColor" data-builder-header-control value="#151713" class="builder-input">
+                    </div>
+                    <div>
+                      <label class="builder-label" for="headerTopbarBackground">Fundo do anúncio</label>
+                      <input type="color" id="headerTopbarBackground" data-builder-header-control value="#11130f" class="builder-input">
+                    </div>
+                    <div>
+                      <label class="builder-label" for="headerTopbarText">Texto do anúncio</label>
+                      <input type="color" id="headerTopbarText" data-builder-header-control value="#ffffff" class="builder-input">
+                    </div>
+                  </div>
+                  <div class="divider"></div>
+                  <label class="builder-label" for="headerLinkProducts">Link Produtos</label>
+                  <input id="headerLinkProducts" data-builder-header-control class="builder-input" placeholder="/produtos">
+                  <label class="builder-label" for="headerLinkCategories">Link Categorias</label>
+                  <input id="headerLinkCategories" data-builder-header-control class="builder-input" placeholder="#categorias">
+                  <label class="builder-label" for="headerLinkAbout">Link Sobre</label>
+                  <input id="headerLinkAbout" data-builder-header-control class="builder-input" placeholder="#sobre">
+                  <label class="builder-label" for="headerLinkContact">Link Contato</label>
+                  <input id="headerLinkContact" data-builder-header-control class="builder-input" placeholder="#contato">
+                </div>
+              </div>
+
+              <div class="builder-dropdown" data-builder-dropdown>
+                <button class="dropdown-header" type="button">
+                  <span>Rodapé</span>
+                  <span class="chevron"></span>
+                </button>
+                <div class="dropdown-body">
+                  <p class="small muted" style="margin-bottom:10px;">Edite os títulos e nomes dos links clicando neles na prévia.</p>
+                  <label class="builder-check"><input type="checkbox" id="footerVisible" data-builder-footer-control checked> Mostrar rodapé</label>
+                  <label class="builder-check"><input type="checkbox" id="footerShowConfidence" data-builder-footer-control checked> Mostrar selos de confiança</label>
+                  <div class="builder-field-grid">
+                    <div>
+                      <label class="builder-label" for="footerBackground">Fundo</label>
+                      <input type="color" id="footerBackground" data-builder-footer-control value="#11130f" class="builder-input">
+                    </div>
+                    <div>
+                      <label class="builder-label" for="footerTextColor">Texto e links</label>
+                      <input type="color" id="footerTextColor" data-builder-footer-control value="#bfc5bb" class="builder-input">
+                    </div>
+                    <div>
+                      <label class="builder-label" for="footerHeadingColor">Títulos</label>
+                      <input type="color" id="footerHeadingColor" data-builder-footer-control value="#ffffff" class="builder-input">
+                    </div>
+                  </div>
+                  <div class="divider"></div>
+                  <label class="builder-label" for="footerLinkAbout">Link Sobre nós</label>
+                  <input id="footerLinkAbout" data-builder-footer-control class="builder-input" placeholder="#sobre">
+                  <label class="builder-label" for="footerLinkContact">Link Contato</label>
+                  <input id="footerLinkContact" data-builder-footer-control class="builder-input" placeholder="#contato">
+                  <label class="builder-label" for="footerLinkBlog">Link Blog</label>
+                  <input id="footerLinkBlog" data-builder-footer-control class="builder-input" placeholder="#">
+                  <label class="builder-label" for="footerLinkTracking">Link Rastreamento</label>
+                  <input id="footerLinkTracking" data-builder-footer-control class="builder-input" placeholder="#">
+                  <label class="builder-label" for="footerLinkReturns">Link Devoluções</label>
+                  <input id="footerLinkReturns" data-builder-footer-control class="builder-input" placeholder="#">
+                  <label class="builder-label" for="footerLinkFaq">Link FAQ</label>
+                  <input id="footerLinkFaq" data-builder-footer-control class="builder-input" placeholder="#">
+                  <label class="builder-label" for="footerLinkTerms">Link Termos</label>
+                  <input id="footerLinkTerms" data-builder-footer-control class="builder-input" placeholder="#">
+                  <label class="builder-label" for="footerLinkPrivacy">Link Privacidade</label>
+                  <input id="footerLinkPrivacy" data-builder-footer-control class="builder-input" placeholder="#">
+                  <label class="builder-label" for="footerLinkCookies">Link Cookies</label>
+                  <input id="footerLinkCookies" data-builder-footer-control class="builder-input" placeholder="#">
+                </div>
+              </div>
+
+              <div class="builder-dropdown" data-builder-dropdown>
+                <button class="dropdown-header" type="button">
+                  <span>Banners rotativos</span>
+                  <span class="chevron"></span>
+                </button>
+                <div class="dropdown-body">
+                  <p class="small muted" style="margin-bottom:10px;">Envie até 3 imagens. Usamos a primeira como fallback.</p>
+                  <div class="banner-slot">
+                    <label class="builder-label">Banner 1</label>
+                    <input id="bannerUrl1" class="builder-input" placeholder="URL do banner 1">
+                    <div class="builder-upload">
+                      <input type="file" id="bannerFile1" accept="image/*">
+                      <button id="bannerUploadBtn1" class="btn" type="button">Enviar imagem</button>
+                      <div id="bannerUploadStatus1" class="small muted"></div>
+                    </div>
+                  </div>
+                  <div class="banner-slot">
+                    <label class="builder-label">Banner 2</label>
+                    <input id="bannerUrl2" class="builder-input" placeholder="URL do banner 2">
+                    <div class="builder-upload">
+                      <input type="file" id="bannerFile2" accept="image/*">
+                      <button id="bannerUploadBtn2" class="btn" type="button">Enviar imagem</button>
+                      <div id="bannerUploadStatus2" class="small muted"></div>
+                    </div>
+                  </div>
+                  <div class="banner-slot">
+                    <label class="builder-label">Banner 3</label>
+                    <input id="bannerUrl3" class="builder-input" placeholder="URL do banner 3">
+                    <div class="builder-upload">
+                      <input type="file" id="bannerFile3" accept="image/*">
+                      <button id="bannerUploadBtn3" class="btn" type="button">Enviar imagem</button>
+                      <div id="bannerUploadStatus3" class="small muted"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="builder-dropdown" data-builder-dropdown>
+                <button class="dropdown-header" type="button">
+                  <span>Ícones das categorias</span>
+                  <span class="chevron"></span>
+                </button>
+                <div class="dropdown-body">
+                  <p class="small muted" style="margin-bottom:8px;">Clique em uma categoria do preview para editar a imagem.</p>
+                  <div id="categoryIconPanel" class="category-icon-panel">
+                    <div id="categoryIconEmpty" class="category-icon-empty">
+                      Clique em um chip de categoria no preview para selecionar.
+                    </div>
+                    <div id="categoryIconForm" class="category-icon-form hidden">
+                      <div class="category-selected-info">
+                        <div>
+                          <span class="label">Categoria</span>
+                          <div id="categoryIconName" class="value">—</div>
+                        </div>
+                        <div>
+                          <span class="label">ID (Firestore)</span>
+                          <div id="categoryIconId" class="value">—</div>
+                        </div>
+                      </div>
+                      <label class="builder-label">Imagem da categoria</label>
+                      <input id="categoryIconUrl" class="builder-input" placeholder="https://cdn...">
+                      <div class="builder-upload" style="margin-top:8px;">
+                        <input type="file" id="categoryIconFile" accept="image/*">
+                        <button id="categoryIconUploadBtn" class="btn" type="button">Enviar imagem</button>
+                      </div>
+                      <div class="category-icon-actions">
+                        <button id="categoryIconRemoveBtn" class="btn-ghost" type="button">Remover ícone</button>
+                      </div>
+                      <div id="categoryIconStatus" class="small muted" style="margin-top:6px;"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="builder-dropdown" data-builder-dropdown>
+                <button class="dropdown-header" type="button">
+                  <span>Coleções</span>
+                  <span class="chevron"></span>
+                </button>
+                <div class="dropdown-body">
+                  <div class="showcase-layout-panel">
+                    <div class="showcase-layout-heading">
+                      <div>
+                        <strong>Vitrine de produtos</strong>
+                        <span>Escolha como os destaques aparecem na página inicial.</span>
+                      </div>
+                      <label class="builder-switch builder-switch-compact">
+                        <input id="showcaseVisible" type="checkbox" checked>
+                        <span></span>
+                      </label>
+                    </div>
+                    <div class="showcase-layout-options" role="radiogroup" aria-label="Layout da vitrine de produtos">
+                      <button class="showcase-layout-option" type="button" data-showcase-layout="mosaic" role="radio">
+                        <span class="showcase-layout-preview showcase-layout-preview-mosaic"><i></i><i></i><i></i></span>
+                        <strong>Mosaico</strong>
+                        <small>Editorial atual</small>
+                      </button>
+                      <button class="showcase-layout-option" type="button" data-showcase-layout="grid" role="radio">
+                        <span class="showcase-layout-preview showcase-layout-preview-grid"><i></i><i></i><i></i><i></i></span>
+                        <strong>Grade</strong>
+                        <small>Cards uniformes</small>
+                      </button>
+                      <button class="showcase-layout-option" type="button" data-showcase-layout="carousel" role="radio">
+                        <span class="showcase-layout-preview showcase-layout-preview-carousel"><i></i><i></i><i></i></span>
+                        <strong>Carrossel</strong>
+                        <small>Rolagem lateral</small>
+                      </button>
+                      <button class="showcase-layout-option" type="button" data-showcase-layout="list" role="radio">
+                        <span class="showcase-layout-preview showcase-layout-preview-list"><i></i><i></i><i></i></span>
+                        <strong>Lista</strong>
+                        <small>Visual compacto</small>
+                      </button>
+                    </div>
+                    <label class="builder-label" for="showcaseLimit">Quantidade de produtos</label>
+                    <select id="showcaseLimit" class="builder-input">
+                      <option value="3">3 produtos</option>
+                      <option value="4">4 produtos</option>
+                      <option value="6" selected>6 produtos</option>
+                      <option value="8">8 produtos</option>
+                    </select>
+                  </div>
+                  <p class="small muted" style="margin-bottom:10px;">Arraste uma coleção para a prévia ou para "Na loja".</p>
+                  <div class="collections-panel">
+                    <div class="collections-column">
+                      <div class="collections-label">Disponíveis</div>
+                      <div id="collectionsAvailableList" class="collections-list"></div>
+                      <div id="collectionsAvailableEmpty" class="collections-empty">Nenhuma coleção cadastrada.</div>
+                    </div>
+                    <div class="collections-column">
+                      <div class="collections-label">Na loja</div>
+                      <div id="collectionsActiveList" class="collections-list" aria-label="Coleções adicionadas"></div>
+                      <div id="collectionsActiveEmpty" class="collections-empty">Arraste uma coleção aqui.</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="builder-dropdown" data-builder-dropdown>
+                <button class="dropdown-header" type="button">
+                  <span>Avaliações de produtos</span>
+                  <span class="chevron"></span>
+                </button>
+                <div class="dropdown-body">
+                  <div class="showcase-layout-panel reviews-builder-panel">
+                    <div class="showcase-layout-heading">
+                      <div>
+                        <strong>Opiniões dos clientes</strong>
+                        <span>Mostra a nota, os comentários e o formulário na página do produto.</span>
+                      </div>
+                      <label class="builder-switch builder-switch-compact">
+                        <input id="reviewsEnabled" type="checkbox">
+                        <span></span>
+                      </label>
+                    </div>
+                    <label class="builder-check">
+                      <input id="reviewsAllowComments" type="checkbox" checked>
+                      Permitir comentário junto com a nota
+                    </label>
+                    <label class="builder-label" for="reviewsVisibleCount">Avaliações exibidas por produto</label>
+                    <select id="reviewsVisibleCount" class="builder-input">
+                      <option value="5">5 avaliações</option>
+                      <option value="10" selected>10 avaliações</option>
+                      <option value="20">20 avaliações</option>
+                    </select>
+                    <p class="small muted" style="margin:10px 0 0;">Clientes precisam entrar na conta para avaliar. A leitura das avaliações continua pública.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="builder-dropdown" data-builder-dropdown>
+                <button class="dropdown-header" type="button">
+                  <span>Redes sociais</span>
+                  <span class="chevron"></span>
+                </button>
+                <div class="dropdown-body">
+                  <label class="builder-label">Instagram</label>
+                  <input id="instaUrl" class="builder-input" placeholder="https://instagram.com/sualoja">
+                  <label class="builder-label">Facebook</label>
+                  <input id="fbUrl" class="builder-input" placeholder="https://facebook.com/sualoja">
+                  <label class="builder-label">Twitter / X</label>
+                  <input id="twUrl" class="builder-input" placeholder="https://twitter.com/sualoja">
+                </div>
+              </div>
+
+              <div class="builder-dropdown" data-builder-dropdown>
+                <button class="dropdown-header" type="button">
+                  <span>Suporte (cores)</span>
+                  <span class="chevron"></span>
+                </button>
+                <div class="dropdown-body">
+                  <label class="builder-label">Cor do botão flutuante</label>
+                  <input type="color" id="supportAccentColor" value="#00b27a" class="builder-input">
+                  <label class="builder-label">Cabeçalho do popup (início)</label>
+                  <input type="color" id="supportHeaderFromColor" value="#0f172a" class="builder-input">
+                  <label class="builder-label">Cabeçalho do popup (fim)</label>
+                  <input type="color" id="supportHeaderToColor" value="#1f2937" class="builder-input">
+                  <div class="small muted" style="margin-top:6px;">Os textos do popup podem ser editados diretamente no preview.</div>
+                </div>
+              </div>
+
+              <div class="builder-dropdown" data-builder-dropdown>
+                <button class="dropdown-header" type="button">
+                  <span>Parcelamento</span>
+                  <span class="chevron"></span>
+                </button>
+                <div class="dropdown-body">
+                  <label class="builder-check">
+                    <input type="checkbox" id="installmentsEnabled" checked>
+                    Mostrar informação de parcelamento
+                  </label>
+                  <label class="builder-check">
+                    <input type="checkbox" id="installmentsAllFree" checked>
+                    Todas as parcelas sem juros
+                  </label>
+                  <label class="builder-label">Quantidade máxima de parcelas</label>
+                  <input id="installmentsMax" type="number" min="1" max="24" class="builder-input" value="12">
+                  <label class="builder-label">Parcelas sem juros</label>
+                  <input id="installmentsFree" type="number" min="0" max="24" class="builder-input" value="12">
+                  <label class="builder-label">Taxa de juros (% ao mês)</label>
+                  <input id="installmentsRate" type="number" min="0" step="0.01" class="builder-input" value="0">
+                </div>
+              </div>
+
+              <div class="builder-dropdown" data-builder-dropdown>
+                <button class="dropdown-header" type="button">
+                  <span>Conteúdo</span>
+                  <span class="chevron"></span>
+                </button>
+                <div class="dropdown-body">
+                  <div class="builder-edit-ready">
+                    <span aria-hidden="true">✓</span>
+                    <div>
+                      <strong>Edição direta ativada</strong>
+                      <small>Clique em qualquer texto do preview e comece a digitar.</small>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="builder-dropdown" data-builder-dropdown>
+                <button class="dropdown-header" type="button">
+                  <span>Páginas</span>
+                  <span class="chevron"></span>
+                </button>
+                <div class="dropdown-body">
+                  <label class="builder-label">Selecionar página</label>
+                  <select id="builderPageSelect" class="builder-input"></select>
+                  <div class="builder-row">
+                    <button id="builderPageLoadBtn" class="btn" type="button">Carregar página</button>
+                    <button id="builderPageSaveBtn" class="btn-ghost" type="button">Salvar página</button>
+                  </div>
+                  <div id="builderPageStatus" class="small muted" style="margin-top:6px;"></div>
+                </div>
+              </div>
+
+              <div class="builder-dropdown" data-builder-dropdown>
+                <button class="dropdown-header" type="button">
+                  <span>Elementos da página</span>
+                  <span class="chevron"></span>
+                </button>
+                <div class="dropdown-body">
+                  <div class="builder-element-selection" id="builderElementSelection">
+                    <span class="builder-selection-dot"></span>
+                    <div>
+                      <strong id="builderElementSelectionLabel">Nenhum elemento selecionado</strong>
+                      <small>Arraste um bloco ou clique em um item da prévia.</small>
+                    </div>
+                  </div>
+
+                  <label class="builder-label">Biblioteca de blocos</label>
+                  <div class="builder-elements">
+                    <div class="builder-element active" draggable="true" data-builder-element="text" data-builder-preset="title">
+                      <span class="builder-element-icon">T</span>
+                      <span><strong>Título</strong><small>Texto de destaque</small></span>
+                    </div>
+                    <div class="builder-element" draggable="true" data-builder-element="text" data-builder-preset="text">
+                      <span class="builder-element-icon">¶</span>
+                      <span><strong>Texto</strong><small>Parágrafo editável</small></span>
+                    </div>
+                    <div class="builder-element" draggable="true" data-builder-element="image">
+                      <span class="builder-element-icon">▧</span>
+                      <span><strong>Imagem</strong><small>Arquivo ou URL</small></span>
+                    </div>
+                    <div class="builder-element" draggable="true" data-builder-element="button">
+                      <span class="builder-element-icon">↗</span>
+                      <span><strong>Botão</strong><small>Chamada para ação</small></span>
+                    </div>
+                    <div class="builder-element" draggable="true" data-builder-element="divider">
+                      <span class="builder-element-icon">━</span>
+                      <span><strong>Divisor</strong><small>Separador visual</small></span>
+                    </div>
+                    <div class="builder-element" draggable="true" data-builder-element="spacer">
+                      <span class="builder-element-icon">↕</span>
+                      <span><strong>Espaço</strong><small>Respiro entre blocos</small></span>
+                    </div>
+                  </div>
+                  <div class="small muted builder-drag-hint">Arraste para a prévia. Clique para configurar ou use duplo clique/Enter para adicionar.</div>
+
+                  <div class="builder-element-inspector" id="builderElementInspector">
+                    <div class="builder-property-panel" data-builder-property="text">
+                      <div class="builder-inspector-title" id="builderTextInspectorTitle">Propriedades do texto</div>
+                      <label class="builder-label">Conteúdo</label>
+                      <textarea id="builderPageText" class="builder-input builder-textarea" rows="3" placeholder="Digite o texto">Clique para editar</textarea>
+                      <div class="builder-field-grid">
+                        <label><span>Tipo</span>
+                          <select id="builderPageTextType" class="builder-input">
+                            <option value="title">Título</option>
+                            <option value="subtitle">Subtítulo</option>
+                            <option value="text" selected>Texto normal</option>
+                          </select>
+                        </label>
+                        <label><span>Tamanho (px)</span>
+                          <input id="builderPageTextSize" type="number" min="10" max="160" class="builder-input" value="18">
+                        </label>
+                        <label><span>Alinhamento</span>
+                          <select id="builderPageTextAlign" class="builder-input">
+                            <option value="left">Esquerda</option>
+                            <option value="center">Centro</option>
+                            <option value="right">Direita</option>
+                          </select>
+                        </label>
+                        <label><span>Peso</span>
+                          <select id="builderPageTextWeight" class="builder-input">
+                            <option value="400" selected>Regular</option>
+                            <option value="600">Semibold</option>
+                            <option value="700">Negrito</option>
+                            <option value="800">Extra bold</option>
+                          </select>
+                        </label>
+                        <label><span>Cor</span>
+                          <input id="builderPageTextColor" type="color" class="builder-input builder-color-input" value="#111827">
+                        </label>
+                        <label><span>Largura</span>
+                          <input id="builderPageTextWidth" class="builder-input" value="100%" placeholder="100% ou 640px">
+                        </label>
+                        <label><span>Altura da linha</span>
+                          <input id="builderPageTextLineHeight" type="number" min="0.8" max="3" step="0.05" class="builder-input" value="1.4">
+                        </label>
+                        <label><span>Espaço entre letras</span>
+                          <input id="builderPageTextLetterSpacing" type="number" min="-5" max="30" step="0.1" class="builder-input" value="0">
+                        </label>
+                      </div>
+                    </div>
+
+                    <div class="builder-property-panel" data-builder-property="image" hidden>
+                      <div class="builder-inspector-title">Propriedades da imagem</div>
+                      <label class="builder-label">Arquivo</label>
+                      <input id="builderPageImageFile" type="file" accept="image/*" class="builder-input">
+                      <div class="builder-row">
+                        <button id="builderPageImageUploadBtn" class="btn-ghost" type="button">Enviar ou substituir</button>
+                        <span id="builderPageImageUploadStatus" class="small muted"></span>
+                      </div>
+                      <label class="builder-label">URL da imagem</label>
+                      <input id="builderPageImageUrl" type="url" class="builder-input" placeholder="https://...">
+                      <div class="builder-field-grid">
+                        <label><span>Largura</span>
+                          <input id="builderPageImageWidth" class="builder-input" value="100%" placeholder="100% ou 640px">
+                        </label>
+                        <label><span>Cantos (px)</span>
+                          <input id="builderPageImageRadius" type="number" min="0" max="200" class="builder-input" value="16">
+                        </label>
+                        <label><span>Proporção</span>
+                          <select id="builderPageImageAspect" class="builder-input">
+                            <option value="auto">Original</option>
+                            <option value="16/9">16:9</option>
+                            <option value="4/3">4:3</option>
+                            <option value="1/1">Quadrada</option>
+                          </select>
+                        </label>
+                        <label><span>Ajuste</span>
+                          <select id="builderPageImageFit" class="builder-input">
+                            <option value="cover">Preencher</option>
+                            <option value="contain">Conter</option>
+                          </select>
+                        </label>
+                        <label><span>Borda (px)</span>
+                          <input id="builderPageImageBorderWidth" type="number" min="0" max="24" class="builder-input" value="0">
+                        </label>
+                        <label><span>Cor da borda</span>
+                          <input id="builderPageImageBorderColor" type="color" class="builder-input builder-color-input" value="#d1d5db">
+                        </label>
+                      </div>
+                      <label class="builder-label">Texto alternativo</label>
+                      <input id="builderPageImageAlt" class="builder-input" placeholder="Descreva a imagem">
+                    </div>
+
+                    <div class="builder-property-panel" data-builder-property="button" hidden>
+                      <div class="builder-inspector-title">Propriedades do botão</div>
+                      <label class="builder-label">Texto do botão</label>
+                      <input id="builderPageButtonText" class="builder-input" value="Saiba mais">
+                      <label class="builder-label">Link</label>
+                      <input id="builderPageButtonUrl" class="builder-input" value="#" placeholder="https://... ou /produtos">
+                      <div class="builder-field-grid">
+                        <label><span>Estilo</span>
+                          <select id="builderPageButtonStyle" class="builder-input">
+                            <option value="primary">Principal</option>
+                            <option value="outline">Contorno</option>
+                            <option value="link">Somente texto</option>
+                          </select>
+                        </label>
+                        <label><span>Alinhamento</span>
+                          <select id="builderPageButtonAlign" class="builder-input">
+                            <option value="left">Esquerda</option>
+                            <option value="center">Centro</option>
+                            <option value="right">Direita</option>
+                          </select>
+                        </label>
+                        <label><span>Cantos (px)</span>
+                          <input id="builderPageButtonRadius" type="number" min="0" max="80" class="builder-input" value="12">
+                        </label>
+                        <label><span>Largura</span>
+                          <input id="builderPageButtonWidth" class="builder-input" value="auto" placeholder="auto, 100% ou 240px">
+                        </label>
+                        <label><span>Texto (px)</span>
+                          <input id="builderPageButtonFontSize" type="number" min="10" max="48" class="builder-input" value="16">
+                        </label>
+                        <label><span>Espaço interno</span>
+                          <input id="builderPageButtonPadding" type="number" min="4" max="48" class="builder-input" value="14">
+                        </label>
+                      </div>
+                    </div>
+
+                    <div class="builder-property-panel" data-builder-property="divider" hidden>
+                      <div class="builder-inspector-title">Propriedades do divisor</div>
+                      <div class="builder-field-grid">
+                        <label><span>Cor</span>
+                          <input id="builderPageDividerColor" type="color" class="builder-input builder-color-input" value="#d1d5db">
+                        </label>
+                        <label><span>Espessura (px)</span>
+                          <input id="builderPageDividerThickness" type="number" min="1" max="20" class="builder-input" value="1">
+                        </label>
+                        <label><span>Largura</span>
+                          <input id="builderPageDividerWidth" class="builder-input" value="100%">
+                        </label>
+                        <label><span>Estilo</span>
+                          <select id="builderPageDividerStyle" class="builder-input">
+                            <option value="solid">Contínuo</option>
+                            <option value="dashed">Tracejado</option>
+                            <option value="dotted">Pontilhado</option>
+                          </select>
+                        </label>
+                      </div>
+                    </div>
+
+                    <div class="builder-property-panel" data-builder-property="spacer" hidden>
+                      <div class="builder-inspector-title">Propriedades do espaço</div>
+                      <label class="builder-label">Altura (px)</label>
+                      <input id="builderPageSpacerHeight" type="number" min="8" max="500" class="builder-input" value="48">
+                    </div>
+
+                    <div id="builderElementLayoutPanel" class="builder-common-properties" hidden>
+                      <div class="builder-inspector-title">Layout e posição</div>
+                      <div class="builder-field-grid">
+                        <label><span>Posição X</span>
+                          <input id="builderPageElementX" type="number" min="0" step="1" class="builder-input" placeholder="Automático">
+                        </label>
+                        <label><span>Posição Y</span>
+                          <input id="builderPageElementY" type="number" min="0" step="1" class="builder-input" placeholder="Automático">
+                        </label>
+                        <label><span>Opacidade (%)</span>
+                          <input id="builderPageElementOpacity" type="number" min="10" max="100" step="1" class="builder-input" value="100">
+                        </label>
+                        <label><span>Rotação (°)</span>
+                          <input id="builderPageElementRotation" type="number" min="-180" max="180" step="1" class="builder-input" value="0">
+                        </label>
+                        <label><span>Margem acima</span>
+                          <input id="builderPageElementMarginTop" type="number" min="0" max="300" step="1" class="builder-input" value="0">
+                        </label>
+                        <label><span>Margem abaixo</span>
+                          <input id="builderPageElementMarginBottom" type="number" min="0" max="300" step="1" class="builder-input" value="0">
+                        </label>
+                      </div>
+                      <p class="builder-help">Também é possível mover com o mouse ou setas e redimensionar pela alça no canto.</p>
+                    </div>
+                  </div>
+
+                  <div class="builder-selection-actions">
+                    <button id="builderPageDuplicateBtn" class="btn-ghost" type="button" disabled>Duplicar</button>
+                    <button id="builderPageForwardBtn" class="btn-ghost" type="button" disabled title="Trazer para frente">Camada +</button>
+                    <button id="builderPageBackwardBtn" class="btn-ghost" type="button" disabled title="Enviar para trás">Camada −</button>
+                    <button id="builderPageResetPositionBtn" class="btn-ghost" type="button" disabled>Restaurar posição</button>
+                    <button id="builderPageRemoveBtn" class="btn-ghost builder-danger-button" type="button" disabled>Excluir</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="divider"></div>
+              <button id="saveBuilderBtn" class="btn builder-publish-button" type="button">Publicar alterações</button>
+              <button id="builderDiscardDraftBtn" class="btn-ghost builder-discard-button" type="button">Descartar rascunho local</button>
+              <div id="builderStatus" class="small muted" style="margin-top:8px;"></div>
+            </aside>
+
+            <section class="builder-preview">
+              <div class="builder-toolbar">
+                <button id="exitBuilderBtn" class="btn-ghost builder-exit" type="button">← Voltar</button>
+                <div class="builder-toolbar-title">
+                  <span class="builder-live-dot"></span>
+                  <div><strong>Pré-visualização</strong><small id="builderPreviewStatus">Carregando loja...</small></div>
+                </div>
+                <div class="builder-device-switch" role="group" aria-label="Tamanho da prévia">
+                  <button type="button" class="active" data-builder-viewport="desktop" title="Desktop">▰</button>
+                  <button type="button" data-builder-viewport="tablet" title="Tablet">▯</button>
+                  <button type="button" data-builder-viewport="mobile" title="Celular">▯</button>
+                </div>
+                <div class="builder-history-actions">
+                  <button id="builderUndoBtn" class="btn-ghost" type="button" title="Desfazer (Ctrl/Cmd + Z)" disabled>↶</button>
+                  <button id="builderRedoBtn" class="btn-ghost" type="button" title="Refazer (Ctrl/Cmd + Shift + Z)" disabled>↷</button>
+                </div>
+                <button id="builderOpenStoreBtn" class="btn-ghost" type="button">Abrir loja ↗</button>
+                <button id="saveBuilderTopBtn" class="btn builder-save-floating" type="button">Publicar</button>
+              </div>
+              <div class="preview-workspace">
+                <div class="preview-device-frame viewport-desktop" id="previewDeviceFrame">
+                  <div class="preview-browser-bar"><span></span><span></span><span></span><div id="previewBrowserAddress">Prévia da loja</div></div>
+                  <div class="preview-stage" id="previewStage">
+                    <div class="preview-drop-overlay" id="previewDropOverlay">Solte aqui para adicionar</div>
+                    <iframe id="livePreview" title="Loja ao vivo" class="preview-frame"></iframe>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+
+      </section>
+    </main>
+  </div>
+
+  <script src="dash.js?v=2.4.3"></script>
+
+</body>
+</html>

@@ -1,0 +1,1167 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Smart Point KDS</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --line: #e5e7eb;
+      --text: #111827;
+      --muted: #6b7280;
+      --danger: #dc2626;
+      --warn: #d97706;
+      --ok: #059669;
+      --blue: #2563eb;
+      --indigo: #4338ca;
+      --slate: #475569;
+      --amber-soft: #fef3c7;
+      --red-soft: #fee2e2;
+      --green-soft: #dcfce7;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(160deg, #eef2ff 0%, var(--bg) 52%, #e2e8f0 100%);
+      color: var(--text);
+      font-family: "Segoe UI", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+      height: 100%;
+    }
+
+    .app {
+      min-height: 100%;
+      display: grid;
+      grid-template-rows: auto auto 1fr;
+      gap: 12px;
+      padding: 14px;
+    }
+
+    .topbar {
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px;
+      display: grid;
+      gap: 10px;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    .topbar-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+
+    .title .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--ok);
+      box-shadow: 0 0 0 5px rgba(5, 150, 105, 0.15);
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      background: #f8fafc;
+      border: 1px solid #dbe2ea;
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-size: 0.82rem;
+      color: #334155;
+      display: inline-flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .chip b {
+      color: #0f172a;
+    }
+
+    .controls {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .field {
+      display: grid;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .field label {
+      font-size: 0.76rem;
+      color: var(--muted);
+      font-weight: 600;
+      letter-spacing: 0.2px;
+      text-transform: uppercase;
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      border-radius: 10px;
+      border: 1px solid #d1d5db;
+      background: #fff;
+      color: var(--text);
+      padding: 9px 10px;
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    .field input:focus,
+    .field select:focus {
+      border-color: #60a5fa;
+      box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.2);
+    }
+
+    .field.search {
+      grid-column: span 3;
+    }
+
+    .field.small {
+      grid-column: span 1;
+    }
+
+    .actions {
+      grid-column: span 2;
+      display: flex;
+      align-items: end;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      border: 0;
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 120ms ease, box-shadow 120ms ease, opacity 120ms ease;
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.14);
+    }
+
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .btn-primary {
+      background: var(--blue);
+      color: #fff;
+    }
+
+    .btn-plain {
+      background: #e2e8f0;
+      color: #0f172a;
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .status-line {
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.92rem;
+      color: #1f2937;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.05);
+    }
+
+    .status-line.error {
+      border-color: #fecaca;
+      background: #fff1f2;
+      color: #991b1b;
+    }
+
+    .board {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(260px, 1fr));
+      gap: 10px;
+      align-items: start;
+      min-height: 0;
+    }
+
+    .column {
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid #dbe2ea;
+      border-radius: 12px;
+      display: grid;
+      grid-template-rows: auto 1fr;
+      min-height: 160px;
+      max-height: calc(100vh - 220px);
+      overflow: hidden;
+    }
+
+    .col-head {
+      padding: 10px;
+      border-bottom: 1px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #f8fafc;
+    }
+
+    .col-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .col-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+    }
+
+    .count {
+      background: #e2e8f0;
+      border-radius: 999px;
+      min-width: 26px;
+      text-align: center;
+      font-size: 0.78rem;
+      padding: 4px 7px;
+      font-weight: 700;
+    }
+
+    .col-body {
+      overflow: auto;
+      padding: 8px;
+      display: grid;
+      gap: 8px;
+      align-content: start;
+    }
+
+    .empty {
+      border: 1px dashed #cbd5e1;
+      background: #f8fafc;
+      color: #64748b;
+      border-radius: 10px;
+      padding: 12px;
+      text-align: center;
+      font-size: 0.84rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid #d6deea;
+      border-left: 6px solid #94a3b8;
+      border-radius: 10px;
+      padding: 10px;
+      display: grid;
+      gap: 8px;
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.06);
+    }
+
+    .card.warning {
+      border-left-color: var(--warn);
+      background: var(--amber-soft);
+    }
+
+    .card.critical {
+      border-left-color: var(--danger);
+      background: var(--red-soft);
+    }
+
+    .card.good {
+      border-left-color: var(--ok);
+      background: var(--green-soft);
+    }
+
+    .card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .id {
+      font-size: 0.78rem;
+      color: #475569;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    .customer {
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-top: 2px;
+    }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 0.76rem;
+      color: #334155;
+    }
+
+    .meta span {
+      border: 1px solid rgba(51, 65, 85, 0.18);
+      border-radius: 999px;
+      padding: 3px 8px;
+      background: rgba(255, 255, 255, 0.65);
+    }
+
+    .timer {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: #1e293b;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .timer.warn {
+      color: #92400e;
+    }
+
+    .timer.danger {
+      color: #991b1b;
+    }
+
+    .items {
+      border-top: 1px dashed rgba(148, 163, 184, 0.5);
+      padding-top: 7px;
+      display: grid;
+      gap: 5px;
+      max-height: 180px;
+      overflow: auto;
+    }
+
+    .item {
+      font-size: 0.84rem;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .item .left {
+      color: #0f172a;
+      flex: 1;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .item .qty {
+      color: #475569;
+      font-weight: 700;
+      min-width: 42px;
+      text-align: right;
+    }
+
+    .notes {
+      border-top: 1px dashed rgba(148, 163, 184, 0.5);
+      padding-top: 6px;
+      font-size: 0.8rem;
+      color: #374151;
+      line-height: 1.35;
+    }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding-top: 6px;
+      border-top: 1px dashed rgba(148, 163, 184, 0.45);
+    }
+
+    .card-actions button {
+      font-size: 0.76rem;
+      padding: 7px 9px;
+      border-radius: 8px;
+    }
+
+    .a-next {
+      background: var(--indigo);
+      color: #fff;
+    }
+
+    .a-soft {
+      background: #dbeafe;
+      color: #1e3a8a;
+    }
+
+    .a-back {
+      background: #e2e8f0;
+      color: #1f2937;
+    }
+
+    .a-cancel {
+      background: #fecaca;
+      color: #7f1d1d;
+    }
+
+    @media (max-width: 1440px) {
+      .board {
+        grid-template-columns: repeat(2, minmax(260px, 1fr));
+      }
+      .column {
+        max-height: calc(100vh - 240px);
+      }
+    }
+
+    @media (max-width: 900px) {
+      .controls {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+      }
+      .field.token,
+      .field.search,
+      .actions {
+        grid-column: span 6;
+      }
+      .field.small {
+        grid-column: span 2;
+      }
+      .board {
+        grid-template-columns: 1fr;
+      }
+      .column {
+        max-height: 45vh;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <section class="topbar">
+      <div class="topbar-head">
+        <div class="title"><span class="dot"></span>Smart Point KDS (Local Web)</div>
+        <div class="chips" id="chips"></div>
+      </div>
+
+      <div class="controls">
+        <div class="field search">
+          <label for="searchInput">Busca (cliente, id, telefone, item)</label>
+          <input id="searchInput" type="text" placeholder="Ex: joao, x-burguer, 5511999" />
+        </div>
+
+        <div class="field small">
+          <label for="deliveryFilter">Tipo</label>
+          <select id="deliveryFilter">
+            <option value="all">Todos</option>
+            <option value="delivery">Entrega</option>
+            <option value="pickup">Retirada</option>
+          </select>
+        </div>
+
+        <div class="field small">
+          <label for="intervalInput">Poll (s)</label>
+          <input id="intervalInput" type="number" min="2" max="60" value="4" />
+        </div>
+
+        <div class="field small">
+          <label for="slaInput">SLA (min)</label>
+          <input id="slaInput" type="number" min="1" max="120" value="15" />
+        </div>
+
+        <div class="actions">
+          <button class="btn-plain" id="refreshBtn">Atualizar</button>
+          <button class="btn-plain" id="fullBtn">Tela Cheia</button>
+        </div>
+      </div>
+
+      <div style="display:flex; gap:14px; flex-wrap:wrap; align-items:center; font-size:0.84rem; color:#334155;">
+        <label><input type="checkbox" id="autoRefreshChk" checked /> Auto atualizar</label>
+        <label><input type="checkbox" id="soundChk" checked /> Som em novo pedido pendente</label>
+        <label><input type="checkbox" id="includeClosedChk" /> Mostrar concluidos/cancelados</label>
+      </div>
+    </section>
+
+    <section class="status-line" id="statusLine">
+      <span id="statusText">Inicializando KDS...</span>
+      <span id="lastUpdate">-</span>
+    </section>
+
+    <section class="board" id="board"></section>
+  </main>
+
+  <script>
+    const STORAGE_TOKEN_KEY = "smartpoint_kds_token";
+    const STORAGE_PREFS_KEY = "smartpoint_kds_prefs";
+
+    const STATUS_META = {
+      pending: { label: "Pendentes", dot: "#dc2626" },
+      accepted: { label: "Aceitos", dot: "#2563eb" },
+      preparing: { label: "Em preparo", dot: "#d97706" },
+      out_for_delivery: { label: "Prontos", dot: "#059669" },
+    };
+
+    const STATUS_ORDER = ["pending", "accepted", "preparing", "out_for_delivery"];
+
+    const STATUS_TEXT = {
+      pending: "Pendente",
+      accepted: "Aceito",
+      preparing: "Em preparo",
+      out_for_delivery: "Pronto",
+      completed: "Finalizado",
+      canceled: "Cancelado",
+    };
+
+    const NEXT_ACTION = {
+      pending: { target: "accepted", label: "Aceitar", className: "a-next" },
+      accepted: { target: "preparing", label: "Iniciar preparo", className: "a-next" },
+      preparing: { target: "out_for_delivery", label: "Marcar pronto", className: "a-next" },
+      out_for_delivery: { target: "completed", label: "Finalizar", className: "a-next" },
+    };
+
+    const PREV_ACTION = {
+      preparing: { target: "accepted", label: "Voltar" },
+      out_for_delivery: { target: "preparing", label: "Voltar" },
+    };
+
+    const state = {
+      token: "",
+      orders: [],
+      timerId: null,
+      loading: false,
+      knownPendingIds: new Set(),
+      lastFetchOk: false,
+      bootDone: false,
+    };
+
+    const refs = {
+      board: document.getElementById("board"),
+      chips: document.getElementById("chips"),
+      statusLine: document.getElementById("statusLine"),
+      statusText: document.getElementById("statusText"),
+      lastUpdate: document.getElementById("lastUpdate"),
+      searchInput: document.getElementById("searchInput"),
+      deliveryFilter: document.getElementById("deliveryFilter"),
+      intervalInput: document.getElementById("intervalInput"),
+      slaInput: document.getElementById("slaInput"),
+      autoRefreshChk: document.getElementById("autoRefreshChk"),
+      soundChk: document.getElementById("soundChk"),
+      includeClosedChk: document.getElementById("includeClosedChk"),
+      refreshBtn: document.getElementById("refreshBtn"),
+      fullBtn: document.getElementById("fullBtn"),
+    };
+
+    const IS_LOCAL_MODE = (() => {
+      const params = new URLSearchParams(window.location.search || "");
+      const mode = String(params.get("mode") || "").trim().toLowerCase();
+      const host = String(window.location.hostname || "").trim().toLowerCase();
+      return mode === "local" || host === "127.0.0.1" || host === "localhost";
+    })();
+
+    function nowIso() {
+      return new Date().toISOString();
+    }
+
+    function statusClassForAge(ageMinutes, slaMinutes) {
+      if (!Number.isFinite(ageMinutes) || ageMinutes < 0) return "";
+      if (ageMinutes >= slaMinutes * 2) return "critical";
+      if (ageMinutes >= slaMinutes) return "warning";
+      return "good";
+    }
+
+    function timerClassForAge(ageMinutes, slaMinutes) {
+      if (!Number.isFinite(ageMinutes) || ageMinutes < 0) return "";
+      if (ageMinutes >= slaMinutes * 2) return "danger";
+      if (ageMinutes >= slaMinutes) return "warn";
+      return "";
+    }
+
+    function parseDate(raw) {
+      if (!raw) return null;
+      const dt = new Date(raw);
+      if (Number.isNaN(dt.getTime())) return null;
+      return dt;
+    }
+
+    function formatElapsed(raw) {
+      const dt = parseDate(raw);
+      if (!dt) return { text: "--", mins: NaN };
+      const diffMs = Math.max(Date.now() - dt.getTime(), 0);
+      const mins = Math.floor(diffMs / 60000);
+      const h = Math.floor(mins / 60);
+      const m = mins % 60;
+      const text = h > 0 ? `${h}h ${m}m` : `${m}m`;
+      return { text, mins };
+    }
+
+    function formatCurrency(value) {
+      const n = Number(value || 0);
+      return n.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+    }
+
+    function shortId(id) {
+      const text = String(id || "");
+      if (text.length <= 10) return text;
+      return `${text.slice(0, 4)}...${text.slice(-4)}`;
+    }
+
+    function paymentLabel(method) {
+      const raw = String(method || "").trim().toLowerCase().replace(/\s+/g, "_");
+      const map = {
+        cash: "Dinheiro",
+        dinheiro: "Dinheiro",
+        card: "Cartao",
+        cartao: "Cartao",
+        cart\u00e3o: "Cartao",
+        credito: "Cartao",
+        debito: "Cartao",
+        pix: "Pix",
+        mercado_pago_pix: "Pix",
+        mercado_pago_card: "Cartao",
+        mercado_pago_cartao: "Cartao",
+      };
+      return map[raw] || String(method || "N/A");
+    }
+
+    function typeLabel(deliveryType) {
+      return String(deliveryType || "pickup").toLowerCase() === "delivery" ? "Entrega" : "Retirada";
+    }
+
+    function getPrefs() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_PREFS_KEY) || "{}") || {};
+      } catch (_) {
+        return {};
+      }
+    }
+
+    function savePrefs() {
+      const prefs = {
+        interval: refs.intervalInput.value,
+        sla: refs.slaInput.value,
+        includeClosed: refs.includeClosedChk.checked,
+        autoRefresh: refs.autoRefreshChk.checked,
+        sound: refs.soundChk.checked,
+        deliveryType: refs.deliveryFilter.value,
+      };
+      localStorage.setItem(STORAGE_PREFS_KEY, JSON.stringify(prefs));
+    }
+
+    function loadPrefs() {
+      const prefs = getPrefs();
+      if (prefs.interval) refs.intervalInput.value = prefs.interval;
+      if (prefs.sla) refs.slaInput.value = prefs.sla;
+      if (typeof prefs.includeClosed === "boolean") refs.includeClosedChk.checked = prefs.includeClosed;
+      if (typeof prefs.autoRefresh === "boolean") refs.autoRefreshChk.checked = prefs.autoRefresh;
+      if (typeof prefs.sound === "boolean") refs.soundChk.checked = prefs.sound;
+      if (prefs.deliveryType) refs.deliveryFilter.value = prefs.deliveryType;
+    }
+
+    function getTokenFromUrl() {
+      const queryParams = new URLSearchParams(window.location.search);
+      const queryToken = queryParams.get("token");
+      if (queryToken && queryToken.trim()) return queryToken.trim();
+
+      const hash = String(window.location.hash || "");
+      if (hash.startsWith("#")) {
+        const hashParams = new URLSearchParams(hash.slice(1));
+        const hashToken = hashParams.get("token");
+        if (hashToken && hashToken.trim()) return hashToken.trim();
+      }
+      return "";
+    }
+
+    function loadToken() {
+      const queryToken = getTokenFromUrl();
+      if (queryToken) {
+        localStorage.setItem(STORAGE_TOKEN_KEY, queryToken);
+        state.token = queryToken;
+        try {
+          const suffix = IS_LOCAL_MODE ? "?mode=local" : "";
+          const cleanUrl = `${window.location.origin}${window.location.pathname}${suffix}`;
+          window.history.replaceState({}, document.title, cleanUrl);
+        } catch (_) {}
+        return;
+      }
+
+      const saved = (localStorage.getItem(STORAGE_TOKEN_KEY) || "").trim();
+      if (saved) {
+        state.token = saved;
+      }
+    }
+
+    function setStatus(message, isError = false) {
+      refs.statusText.textContent = message;
+      refs.statusLine.classList.toggle("error", !!isError);
+    }
+
+    function setLastUpdate(ts) {
+      const when = ts ? new Date(ts) : new Date();
+      refs.lastUpdate.textContent = `Atualizado: ${when.toLocaleTimeString("pt-BR")}`;
+    }
+
+    function authHeaders() {
+      const token = (state.token || "").trim();
+      if (token) {
+        return {
+          "Authorization": `Bearer ${token}`,
+          "Content-Type": "application/json",
+        };
+      }
+      if (IS_LOCAL_MODE) {
+        return {
+          "Content-Type": "application/json",
+        };
+      }
+      return null;
+    }
+
+    function buildOrdersUrl() {
+      const params = new URLSearchParams();
+      params.set("includeClosed", refs.includeClosedChk.checked ? "1" : "0");
+      params.set("deliveryType", refs.deliveryFilter.value || "all");
+      params.set("q", (refs.searchInput.value || "").trim());
+      params.set("limit", "500");
+      return `/kds/api/orders?${params.toString()}`;
+    }
+
+    async function fetchOrders({ force = false } = {}) {
+      if (state.loading && !force) return;
+      const headers = authHeaders();
+      if (!headers) {
+        setStatus("Token ausente para modo remoto. Abra pelo botão do PDV ou use URL com #token.", true);
+        return;
+      }
+
+      state.loading = true;
+      refs.refreshBtn.disabled = true;
+
+      try {
+        const resp = await fetch(buildOrdersUrl(), { headers });
+        if (!resp.ok) {
+          let msg = `Falha ao carregar pedidos (${resp.status}).`;
+          try {
+            const err = await resp.json();
+            if (err && err.error) msg = `${msg} ${err.error}`;
+          } catch (_) {}
+          throw new Error(msg);
+        }
+
+        const payload = await resp.json();
+        const orders = Array.isArray(payload.orders) ? payload.orders : [];
+
+        maybePlayNewPendingSound(orders);
+
+        state.orders = orders;
+        renderSummary(payload.summary || {}, orders);
+        renderBoard(orders);
+
+        state.lastFetchOk = true;
+        setStatus(`Pedidos carregados (${orders.length}).`, false);
+        setLastUpdate(payload.serverTime || nowIso());
+      } catch (err) {
+        state.lastFetchOk = false;
+        setStatus(err.message || "Erro inesperado ao carregar pedidos.", true);
+      } finally {
+        state.loading = false;
+        refs.refreshBtn.disabled = false;
+      }
+    }
+
+    function maybePlayNewPendingSound(orders) {
+      const pendingIds = new Set(
+        (orders || [])
+          .filter(o => o && o.status === "pending")
+          .map(o => String(o.id || ""))
+          .filter(Boolean)
+      );
+
+      if (!state.bootDone) {
+        state.knownPendingIds = pendingIds;
+        state.bootDone = true;
+        return;
+      }
+
+      let hasNew = false;
+      pendingIds.forEach(id => {
+        if (!state.knownPendingIds.has(id)) hasNew = true;
+      });
+      state.knownPendingIds = pendingIds;
+
+      if (hasNew && refs.soundChk.checked) {
+        beep();
+      }
+    }
+
+    function beep() {
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        const ctx = new Ctx();
+
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(880, ctx.currentTime);
+
+        gain.gain.setValueAtTime(0.0001, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.18, ctx.currentTime + 0.01);
+        gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.28);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+
+        osc.start(ctx.currentTime);
+        osc.stop(ctx.currentTime + 0.3);
+
+        setTimeout(() => {
+          try { ctx.close(); } catch (_) {}
+        }, 400);
+      } catch (_) {
+        // no-op
+      }
+    }
+
+    function renderSummary(summary, orders) {
+      const safe = summary || {};
+      const active = Number(safe.active || 0);
+      const pending = Number(safe.pending || 0);
+      const preparing = Number(safe.preparing || 0);
+      const ready = Number(safe.out_for_delivery || 0);
+      const avg = Number(safe.averageWaitMinutes || 0);
+      const max = Number(safe.maxWaitMinutes || 0);
+
+      refs.chips.innerHTML = "";
+      [
+        `Ativos <b>${active}</b>`,
+        `Pendentes <b>${pending}</b>`,
+        `Em preparo <b>${preparing}</b>`,
+        `Prontos <b>${ready}</b>`,
+        `Espera media <b>${avg.toFixed(1)} min</b>`,
+        `Maior espera <b>${max.toFixed(1)} min</b>`,
+      ].forEach(html => {
+        const chip = document.createElement("div");
+        chip.className = "chip";
+        chip.innerHTML = html;
+        refs.chips.appendChild(chip);
+      });
+    }
+
+    function groupOrders(orders) {
+      const grouped = {
+        pending: [],
+        accepted: [],
+        preparing: [],
+        out_for_delivery: [],
+      };
+
+      (orders || []).forEach(order => {
+        if (grouped[order.status]) grouped[order.status].push(order);
+      });
+
+      return grouped;
+    }
+
+    function sortByCreatedAtAsc(list) {
+      return [...list].sort((a, b) => {
+        const ta = parseDate(a.createdAt)?.getTime() || 0;
+        const tb = parseDate(b.createdAt)?.getTime() || 0;
+        return ta - tb;
+      });
+    }
+
+    function createActionButton({ label, className, onClick, disabled = false }) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.textContent = label;
+      btn.className = className;
+      btn.disabled = disabled;
+      btn.addEventListener("click", onClick);
+      return btn;
+    }
+
+    async function updateStatus(orderId, targetStatus) {
+      const headers = authHeaders();
+      if (!headers) {
+        setStatus("Token ausente para atualizar pedido no modo remoto.", true);
+        return;
+      }
+
+      try {
+        const resp = await fetch(`/kds/api/orders/${encodeURIComponent(orderId)}/status`, {
+          method: "PATCH",
+          headers,
+          body: JSON.stringify({ status: targetStatus }),
+        });
+
+        const payload = await resp.json().catch(() => ({}));
+        if (!resp.ok) {
+          throw new Error(payload.error || `Erro ${resp.status}`);
+        }
+
+        setStatus(`Pedido ${shortId(orderId)} atualizado para ${STATUS_TEXT[targetStatus] || targetStatus}.`, false);
+        fetchOrders({ force: true });
+      } catch (err) {
+        setStatus(`Falha ao atualizar pedido ${shortId(orderId)}: ${err.message || err}`, true);
+      }
+    }
+
+    function renderCard(order) {
+      const sla = Math.max(Number(refs.slaInput.value || 15), 1);
+      const elapsed = formatElapsed(order.createdAt);
+      const card = document.createElement("article");
+      card.className = `card ${statusClassForAge(elapsed.mins, sla)}`;
+
+      const head = document.createElement("div");
+      head.className = "card-head";
+
+      const left = document.createElement("div");
+      left.innerHTML = `
+        <div class="id">#${shortId(order.id)}</div>
+        <div class="customer">${order.customerName || "Cliente"}</div>
+      `;
+
+      const right = document.createElement("div");
+      right.className = `timer ${timerClassForAge(elapsed.mins, sla)}`;
+      right.textContent = elapsed.text;
+
+      head.appendChild(left);
+      head.appendChild(right);
+
+      const meta = document.createElement("div");
+      meta.className = "meta";
+      [
+        `${typeLabel(order.deliveryType)}`,
+        `${paymentLabel(order.paymentMethod)}`,
+        `${formatCurrency(order.total || 0)}`,
+        `${STATUS_TEXT[order.status] || order.status}`,
+      ].forEach(text => {
+        const span = document.createElement("span");
+        span.textContent = text;
+        meta.appendChild(span);
+      });
+
+      if (order.deliveryType === "delivery" && order.address) {
+        const span = document.createElement("span");
+        span.textContent = order.address;
+        meta.appendChild(span);
+      }
+
+      const items = document.createElement("div");
+      items.className = "items";
+
+      const rows = Array.isArray(order.items) ? order.items : [];
+      if (!rows.length) {
+        const em = document.createElement("div");
+        em.className = "item";
+        em.innerHTML = `<span class="left">Sem itens</span><span class="qty"></span>`;
+        items.appendChild(em);
+      } else {
+        rows.forEach(item => {
+          const row = document.createElement("div");
+          row.className = "item";
+          const qty = Number(item.quantity || 0);
+          row.innerHTML = `
+            <span class="left">${item.name || "Item"}</span>
+            <span class="qty">x${Number.isInteger(qty) ? qty : qty.toFixed(2)}</span>
+          `;
+          items.appendChild(row);
+        });
+      }
+
+      card.appendChild(head);
+      card.appendChild(meta);
+      card.appendChild(items);
+
+      if (order.notes) {
+        const notes = document.createElement("div");
+        notes.className = "notes";
+        notes.textContent = `Obs: ${order.notes}`;
+        card.appendChild(notes);
+      }
+
+      const actions = document.createElement("div");
+      actions.className = "card-actions";
+
+      const next = NEXT_ACTION[order.status];
+      if (next) {
+        actions.appendChild(createActionButton({
+          label: next.label,
+          className: next.className,
+          onClick: () => updateStatus(order.id, next.target),
+        }));
+      }
+
+      const prev = PREV_ACTION[order.status];
+      if (prev) {
+        actions.appendChild(createActionButton({
+          label: prev.label,
+          className: "a-back",
+          onClick: () => updateStatus(order.id, prev.target),
+        }));
+      }
+
+      if (!["completed", "canceled"].includes(order.status)) {
+        actions.appendChild(createActionButton({
+          label: "Cancelar",
+          className: "a-cancel",
+          onClick: () => {
+            if (!window.confirm(`Cancelar pedido ${shortId(order.id)}?`)) return;
+            updateStatus(order.id, "canceled");
+          },
+        }));
+      }
+
+      actions.appendChild(createActionButton({
+        label: "Atualizar",
+        className: "a-soft",
+        onClick: () => fetchOrders({ force: true }),
+      }));
+
+      card.appendChild(actions);
+      return card;
+    }
+
+    function renderColumn(statusKey, grouped) {
+      const meta = STATUS_META[statusKey];
+      const column = document.createElement("section");
+      column.className = "column";
+
+      const head = document.createElement("div");
+      head.className = "col-head";
+      head.innerHTML = `
+        <div class="col-title"><span class="col-dot" style="background:${meta.dot}"></span>${meta.label}</div>
+        <div class="count">${grouped[statusKey].length}</div>
+      `;
+
+      const body = document.createElement("div");
+      body.className = "col-body";
+
+      const sorted = sortByCreatedAtAsc(grouped[statusKey]);
+      if (!sorted.length) {
+        const empty = document.createElement("div");
+        empty.className = "empty";
+        empty.textContent = "Sem pedidos nesta etapa.";
+        body.appendChild(empty);
+      } else {
+        sorted.forEach(order => body.appendChild(renderCard(order)));
+      }
+
+      column.appendChild(head);
+      column.appendChild(body);
+      return column;
+    }
+
+    function renderBoard(orders) {
+      refs.board.innerHTML = "";
+      const grouped = groupOrders(orders || []);
+      STATUS_ORDER.forEach(status => {
+        refs.board.appendChild(renderColumn(status, grouped));
+      });
+    }
+
+    function startPolling() {
+      if (state.timerId) clearInterval(state.timerId);
+      const seconds = Math.max(2, Math.min(60, Number(refs.intervalInput.value || 4)));
+      state.timerId = setInterval(() => {
+        if (!refs.autoRefreshChk.checked) return;
+        fetchOrders();
+      }, seconds * 1000);
+    }
+
+    function wireEvents() {
+      refs.refreshBtn.addEventListener("click", () => fetchOrders({ force: true }));
+
+      refs.fullBtn.addEventListener("click", async () => {
+        try {
+          if (!document.fullscreenElement) {
+            await document.documentElement.requestFullscreen();
+          } else {
+            await document.exitFullscreen();
+          }
+        } catch (_) {
+          // no-op
+        }
+      });
+
+      refs.searchInput.addEventListener("input", debounce(() => {
+        fetchOrders({ force: true });
+      }, 280));
+
+      [refs.deliveryFilter, refs.includeClosedChk].forEach(el => {
+        el.addEventListener("change", () => {
+          savePrefs();
+          fetchOrders({ force: true });
+        });
+      });
+
+      [refs.intervalInput, refs.slaInput, refs.autoRefreshChk, refs.soundChk].forEach(el => {
+        el.addEventListener("change", () => {
+          savePrefs();
+          if (el === refs.intervalInput || el === refs.autoRefreshChk) {
+            startPolling();
+          }
+          if (el === refs.slaInput) {
+            renderBoard(state.orders);
+          }
+        });
+      });
+
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden && refs.autoRefreshChk.checked) {
+          fetchOrders({ force: true });
+        }
+      });
+    }
+
+    function debounce(fn, waitMs = 250) {
+      let timer = null;
+      return (...args) => {
+        if (timer) clearTimeout(timer);
+        timer = setTimeout(() => fn(...args), waitMs);
+      };
+    }
+
+    function bootstrap() {
+      loadPrefs();
+      loadToken();
+      wireEvents();
+      startPolling();
+
+      if (state.token || IS_LOCAL_MODE) {
+        fetchOrders({ force: true });
+      } else {
+        setStatus("Token ausente. Abra o KDS pelo botão 'Abrir KDS Web' no PDV.", true);
+      }
+    }
+
+    bootstrap();
+  </script>
+</body>
+</html>

@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loja Online</title>
+    <meta name="theme-color" content="#000000">
+    <link id="page-favicon" rel="icon" href="">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/loja-premium.css?v=2.4.8">
+</head>
+<body>
+    <div class="topbar">
+        <div class="topbar-content">
+            <span data-editable="topbar.message">Parcele tudo em até 6x sem juros · suporte humano 24h</span>
+        </div>
+    </div>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="nav-left">
+                <button class="menu-toggle" aria-expanded="false" aria-controls="primary-menu">
+                    <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M3 12h18M3 6h18M3 18h18"/>
+                    </svg>
+                </button>
+                <a href="#" class="logo" id="nav-brand">
+                    <img id="nav-logo-img" class="logo-img" src="" alt="Logo">
+                    <span id="nav-establishment-name" class="logo-text">STORE</span>
+                </a>
+            </div>
+            <div class="nav-search">
+                <div class="search-container" data-fixed-search="true">
+                    <div class="search-bar">
+                        <input type="text" id="search-input" placeholder="Buscar produtos..." autocomplete="off" aria-controls="predictive-search" aria-expanded="false">
+                        <span class="search-shortcut" aria-hidden="true">/</span>
+                        <span class="search-icon">
+                            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="9" cy="9" r="7"/>
+                                <path d="M14 14l5 5"/>
+                            </svg>
+                        </span>
+                    </div>
+                    <div class="predictive-search" id="predictive-search" hidden>
+                        <div class="predictive-search-header">
+                            <span data-editable="header.searchQuickTitle">Resultados rápidos</span>
+                            <small id="predictive-search-count"></small>
+                        </div>
+                        <div class="predictive-search-results" id="predictive-search-results"></div>
+                        <button class="predictive-search-all" id="predictive-search-all" type="button">
+                            <span data-editable="header.searchAll">Ver todos os resultados</span>
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="nav-right">
+                <div class="account-area guest" id="account-area">
+                    <button class="account-guest" id="account-guest-btn">
+                        <svg class="account-guest-icon" viewBox="0 0 24 24" role="img" aria-hidden="true">
+                            <path d="M12 2a5.25 5.25 0 0 1 5.25 5.25A5.25 5.25 0 0 1 12 12.5a5.25 5.25 0 0 1-5.25-5.25A5.25 5.25 0 0 1 12 2zm0 13c4.28 0 7.75 3.47 7.75 7.75 0 .41-.34.75-.75.75H5c-.41 0-.75-.34-.75-.75C4.25 18.47 7.72 15 12 15z" fill="currentColor"/>
+                        </svg>
+                        <div class="account-guest-copy">
+                            <span data-editable="header.accountGuest">Entrar / Cadastro</span>
+                            <small data-editable="header.accountHint">Fazer login</small>
+                        </div>
+                    </button>
+                    <button class="account-logged" id="account-logged-btn">
+                        <div>
+                            <span data-editable="header.accountLogged">Minha conta</span>
+                            <small id="account-user-email">Conta</small>
+                        </div>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M6 9l6 6 6-6"/>
+                        </svg>
+                    </button>
+                    <div class="account-dropdown" id="account-dropdown">
+                        <button id="account-orders-btn">Pedidos</button>
+                        <button id="account-profile-btn">Conta</button>
+                    </div>
+                </div>
+                <button class="cart-btn" onclick="toggleCart()">
+                    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2 5m12-5l2 5M9 18a1 1 0 100 2 1 1 0 000-2zm8 0a1 1 0 100 2 1 1 0 000-2z"/>
+                    </svg>
+                    <span class="cart-badge" id="cart-count">0</span>
+                </button>
+            </div>
+        </div>
+        <div class="nav-search-bar">
+            <ul class="nav-menu" id="primary-menu">
+                <li><a id="header-link-products" href="/produtos" data-nav="products" data-editable="header.nav.products">Produtos</a></li>
+                <li><a id="header-link-categories" href="#categorias" data-editable="header.nav.categories">Categorias</a></li>
+                <li><a id="header-link-about" href="#sobre" data-editable="header.nav.about">Sobre</a></li>
+                <li><a id="header-link-contact" href="#contato" data-editable="header.nav.contact">Contato</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="page-wrapper">
+    <section class="custom-page" id="custom-page" hidden>
+        <div class="custom-page-card">
+            <div id="custom-page-content"></div>
+            <div id="custom-page-empty" class="custom-page-empty" data-editable="page.empty">Página em construção.</div>
+        </div>
+    </section>
+    <!-- Hero -->
+    <section class="hero banner-only" id="sobre">
+        <div id="hero-slider" class="hero-slider" aria-hidden="true"></div>
+        <div class="hero-grid">
+            <div class="hero-left">
+                <span class="hero-tag" data-editable="hero.tag">Dropmeta • experiências digitais</span>
+                <h1 id="hero-title" data-editable="hero.title">Deixe sua página <span class="brand-accent">+ clean</span></h1>
+                <p id="hero-subtitle" data-editable="hero.subtitle">Layouts profissionais, checkout otimizado e produtos organizados para converter mais.</p>
+                <span id="status-badge" class="hero-status-pill">Carregando status...</span>
+                <div class="hero-actions">
+                    <button class="btn-primary" onclick="document.getElementById('produtos').scrollIntoView({behavior: 'smooth'})">
+                        <span data-editable="hero.ctaPrimary">Começar agora</span>
+                    </button>
+                    <button class="btn-ghost" onclick="document.getElementById('categorias').scrollIntoView({behavior: 'smooth'})">
+                        <span data-editable="hero.ctaSecondary">Ver planos</span>
+                    </button>
+                </div>
+                <div class="hero-badges">
+                    <span data-editable="hero.badge1">Checkout seguro</span>
+                    <span data-editable="hero.badge2">Atendimento 24h</span>
+                </div>
+            </div>
+            <div class="hero-right">
+                <div class="hero-card">
+                    <h3 data-editable="hero.card1.title">Plano Start</h3>
+                    <p data-editable="hero.card1.desc">Ideal para quem quer lançar rápido com visual profissional.</p>
+                    <span class="card-pill" data-editable="hero.card1.badge">R$ 49/mês</span>
+                </div>
+                <div class="hero-card secondary">
+                    <h3 data-editable="hero.card2.title">Plano Pro</h3>
+                    <p data-editable="hero.card2.desc">Automação, upsell e personalização completa.</p>
+                    <span class="card-pill" data-editable="hero.card2.badge">+ Benefícios</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="store-assurance" aria-label="Diferenciais da loja">
+        <div class="store-assurance-track">
+            <article class="store-assurance-item">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 3 4.5 6v5.6c0 4.5 3.2 7.8 7.5 9.4 4.3-1.6 7.5-4.9 7.5-9.4V6L12 3Z"/>
+                    <path d="m8.7 12 2.1 2.1 4.5-4.6"/>
+                </svg>
+                <div><strong data-editable="assurance.secure.title">Compra segura</strong><span data-editable="assurance.secure.subtitle">Ambiente protegido</span></div>
+            </article>
+            <article class="store-assurance-item">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="3" y="5" width="18" height="14" rx="3"/>
+                    <path d="M3 10h18M7 15h3"/>
+                </svg>
+                <div><strong data-editable="assurance.payment.title">Pagamento facilitado</strong><span data-editable="assurance.payment.subtitle">Escolha como pagar</span></div>
+            </article>
+            <article class="store-assurance-item">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4 6.5h11v10H4zM15 10h3l2 2.5v4h-5z"/>
+                    <circle cx="8" cy="18" r="1.5"/><circle cx="17.5" cy="18" r="1.5"/>
+                </svg>
+                <div><strong data-editable="assurance.delivery.title">Entrega ou retirada</strong><span data-editable="assurance.delivery.subtitle">Opções no checkout</span></div>
+            </article>
+            <article class="store-assurance-item">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 17.5 3.5 21l3.8-1.2A8.5 8.5 0 1 0 5 17.5Z"/>
+                    <path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/>
+                </svg>
+                <div><strong data-editable="assurance.service.title">Atendimento direto</strong><span data-editable="assurance.service.subtitle">Fale com a loja</span></div>
+            </article>
+        </div>
+    </section>
+
+    <!-- Categories -->
+    <div class="categories" id="categorias">
+        <div class="section-heading">
+            <p class="section-eyebrow" data-editable="categories.eyebrow"></p>
+            <h2 data-editable="categories.title"></h2>
+        </div>
+        <div class="categories-grid" id="categories"></div>
+    </div>
+
+    <section class="home-featured" id="home-featured" hidden>
+        <div class="premium-section-heading">
+            <div>
+                <p class="section-eyebrow" data-editable="featured.eyebrow">Seleção da loja</p>
+                <h2 data-editable="featured.title">Escolhas que merecem destaque</h2>
+            </div>
+            <button class="premium-text-link" id="home-featured-all" type="button">
+                <span data-editable="featured.cta">Ver catálogo completo</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+            </button>
+        </div>
+        <div class="premium-product-rail" id="home-featured-products"></div>
+    </section>
+
+    <section class="editorial-showcase" id="editorial-showcase" hidden>
+        <div class="editorial-grid" id="editorial-grid"></div>
+    </section>
+
+    <section class="commerce-loop" aria-label="Diferenciais da experiência de compra">
+        <div class="commerce-loop-track">
+            <span data-editable="loop.products">Produtos selecionados</span><i></i>
+            <span data-editable="loop.secure">Compra segura</span><i></i>
+            <span data-editable="loop.service">Atendimento direto</span><i></i>
+            <span data-editable="loop.payment">Pagamento facilitado</span><i></i>
+            <span data-editable="loop.products">Produtos selecionados</span><i></i>
+            <span data-editable="loop.secure">Compra segura</span><i></i>
+            <span data-editable="loop.service">Atendimento direto</span><i></i>
+            <span data-editable="loop.payment">Pagamento facilitado</span><i></i>
+        </div>
+    </section>
+
+    <section class="catalog-masthead" id="catalog-masthead" aria-labelledby="catalog-masthead-title">
+        <div class="catalog-masthead-copy">
+            <nav class="catalog-breadcrumb" aria-label="Navegação estrutural">
+                <a href="/" data-editable="catalog.breadcrumb.home">Início</a>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+                <span data-editable="catalog.breadcrumb.products">Produtos</span>
+            </nav>
+            <p class="section-eyebrow" data-editable="catalog.eyebrow">Catálogo</p>
+            <h1 id="catalog-masthead-title" data-editable="catalog.title">Encontre o produto ideal</h1>
+            <p id="catalog-masthead-description" data-editable="catalog.description">Explore todos os itens disponíveis e filtre por categoria, disponibilidade ou faixa de preço.</p>
+            <span class="catalog-masthead-count" id="catalog-masthead-count"></span>
+        </div>
+        <div class="catalog-masthead-media" id="catalog-masthead-media" aria-hidden="true"></div>
+    </section>
+
+    <!-- Products -->
+    <section class="products-section" id="produtos">
+        <div class="section-header">
+            <div>
+                <p class="section-eyebrow" data-editable="products.eyebrow">Catálogo completo</p>
+                <h2 class="section-title" id="products-title" data-editable="products.title">Todos os Produtos</h2>
+            </div>
+            <button class="btn-secondary" onclick="checkout()">
+                <span data-editable="products.cta">Finalizar pedido rápido</span>
+            </button>
+        </div>
+        <div class="catalog-layout">
+            <aside class="catalog-sidebar" id="catalog-sidebar" aria-label="Filtros do catálogo">
+                <div class="catalog-sidebar-header">
+                    <div>
+                        <span class="catalog-sidebar-kicker" data-editable="filters.kicker">Refine sua busca</span>
+                        <h3 data-editable="filters.title">Filtros</h3>
+                    </div>
+                    <button class="catalog-sidebar-close" id="catalog-sidebar-close" type="button" aria-label="Fechar filtros">×</button>
+                </div>
+                <div class="catalog-filter-group">
+                    <button class="catalog-filter-heading" type="button" aria-expanded="true">
+                        <span data-editable="filters.categories">Categorias</span>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 9 5 5 5-5"/></svg>
+                    </button>
+                    <div class="catalog-sidebar-options" id="catalog-sidebar-categories"></div>
+                </div>
+                <div class="catalog-filter-group">
+                    <button class="catalog-filter-heading" type="button" aria-expanded="true">
+                        <span data-editable="filters.availability">Disponibilidade</span>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 9 5 5 5-5"/></svg>
+                    </button>
+                    <div class="catalog-sidebar-options">
+                        <button class="catalog-sidebar-option active" type="button" data-sidebar-catalog-filter="all" aria-pressed="true">
+                            <span data-editable="filters.allProducts">Todos os produtos</span>
+                        </button>
+                        <button class="catalog-sidebar-option" type="button" data-sidebar-catalog-filter="available" aria-pressed="false">
+                            <span data-editable="filters.available">Disponíveis</span>
+                        </button>
+                        <button class="catalog-sidebar-option" type="button" data-sidebar-catalog-filter="configurable" aria-pressed="false">
+                            <span data-editable="filters.configurable">Personalizáveis</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="catalog-filter-group">
+                    <button class="catalog-filter-heading" type="button" aria-expanded="true">
+                        <span data-editable="filters.priceRange">Faixa de preço</span>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 9 5 5 5-5"/></svg>
+                    </button>
+                    <div class="catalog-price-filter">
+                        <label>
+                            <span data-editable="filters.minimum">Mínimo</span>
+                            <div><small>R$</small><input id="catalog-price-min" type="number" min="0" step="1" inputmode="decimal" placeholder="0"></div>
+                        </label>
+                        <label>
+                            <span data-editable="filters.maximum">Máximo</span>
+                            <div><small>R$</small><input id="catalog-price-max" type="number" min="0" step="1" inputmode="decimal" placeholder="Sem limite"></div>
+                        </label>
+                    </div>
+                </div>
+                <button class="catalog-clear-filters" id="catalog-clear-filters" type="button"><span data-editable="filters.clear">Limpar filtros</span></button>
+            </aside>
+            <div class="catalog-results">
+                <div class="collection-toolbar" aria-label="Controles do catálogo">
+                    <div class="collection-toolbar-main">
+                        <button class="catalog-mobile-filter" id="catalog-mobile-filter" type="button" aria-controls="catalog-sidebar" aria-expanded="false">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
+                            <span data-editable="filters.mobileCta">Filtrar</span>
+                        </button>
+                        <div class="collection-toolbar-summary">
+                            <span class="collection-live-dot" aria-hidden="true"></span>
+                            <span id="products-result-count" aria-live="polite">Carregando produtos...</span>
+                        </div>
+                        <div class="collection-filter-chips" aria-label="Filtros rápidos">
+                            <button class="catalog-filter active" type="button" data-catalog-filter="all" aria-pressed="true"><span data-editable="filters.quickAll">Todos</span></button>
+                            <button class="catalog-filter" type="button" data-catalog-filter="available" aria-pressed="false"><span data-editable="filters.quickAvailable">Disponíveis</span></button>
+                            <button class="catalog-filter" type="button" data-catalog-filter="configurable" aria-pressed="false"><span data-editable="filters.quickConfigurable">Personalizáveis</span></button>
+                        </div>
+                    </div>
+                    <div class="collection-toolbar-controls">
+                        <label class="collection-sort" for="product-sort">
+                            <span data-editable="filters.sortLabel">Ordenar por</span>
+                            <select id="product-sort">
+                                <option value="featured">Destaques</option>
+                                <option value="newest">Mais recentes</option>
+                                <option value="price-asc">Menor preço</option>
+                                <option value="price-desc">Maior preço</option>
+                                <option value="name-asc">Nome: A–Z</option>
+                            </select>
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 9 5 5 5-5"/></svg>
+                        </label>
+                        <div class="catalog-view-toggle" aria-label="Modo de visualização">
+                            <button type="button" data-catalog-view="grid" aria-label="Visualização em grade" aria-pressed="true">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg>
+                            </button>
+                            <button type="button" data-catalog-view="list" aria-label="Visualização em lista" aria-pressed="false">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="5" cy="6" r="1"/><circle cx="5" cy="12" r="1"/><circle cx="5" cy="18" r="1"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="products-grid" id="products-grid"></div>
+            </div>
+        </div>
+    </section>
+
+    </div>
+
+    <section class="recently-viewed" id="recently-viewed" hidden>
+        <div class="recently-viewed-header">
+            <div>
+                <p class="section-eyebrow" data-editable="recent.eyebrow">Continue explorando</p>
+                <h2 data-editable="recent.title">Vistos recentemente</h2>
+            </div>
+            <button type="button" id="clear-recently-viewed"><span data-editable="recent.clear">Limpar histórico</span></button>
+        </div>
+        <div class="recently-viewed-grid" id="recently-viewed-grid"></div>
+    </section>
+
+    <section class="newsletter" id="contato">
+        <div>
+            <p class="section-eyebrow" data-editable="newsletter.eyebrow">Newsletter</p>
+            <h2 data-editable="newsletter.title">Receba os drops antes de todo mundo</h2>
+            <p data-editable="newsletter.subtitle">Atualizações quinzenais com lançamentos, cupons exclusivos e convites para eventos.</p>
+        </div>
+        <form onsubmit="event.preventDefault(); showToast('Inscrição registrada com sucesso!');">
+            <input type="email" placeholder="Seu melhor e-mail" inputmode="email" required>
+            <button type="submit"><span data-editable="newsletter.cta">Quero receber</span></button>
+        </form>
+    </section>
+
+    <!-- Product Detail Modal -->
+    <div class="modal" id="product-modal">
+        <div class="modal-content">
+            <div class="product-detail-container" id="product-detail"></div>
+        </div>
+    </div>
+
+    <!-- Order Form Modal -->
+    <div class="modal" id="order-form-modal" role="dialog" aria-modal="true" aria-labelledby="order-form-title">
+        <div class="modal-content">
+            <div class="order-layout">
+                <!-- LEFT: Steps -->
+                <div class="order-left">
+                    <button id="close-order-form" class="modal-close order-close" aria-label="Fechar">×</button>
+                    <div class="order-steps">
+                        <div id="step-1" class="step-card">
+                            <div class="step-title"><span class="step-index">1</span> Identificação</div>
+                            <p class="form-helper">Usaremos seus dados para notificações e histórico do pedido.</p>
+                            <label class="order-label" for="customer-name">Nome completo</label>
+                            <input class="order-input" type="text" id="customer-name" placeholder="Seu nome">
+                            <label class="order-label" for="customer-email">E-mail</label>
+                            <input class="order-input" type="email" id="customer-email" placeholder="email@exemplo.com">
+                            <label class="order-label" for="customer-cpf">CPF</label>
+                            <input class="order-input" type="text" id="customer-cpf" placeholder="000.000.000-00">
+                            <label class="order-label" for="customer-phone">Celular / WhatsApp</label>
+                            <input class="order-input" type="tel" id="customer-phone" placeholder="(DDD) 99999-9999">
+                            <div class="step-footer">
+                                <button id="to-shipping-btn" class="order-action">Ir para Entrega</button>
+                            </div>
+                        </div>
+                        <div id="step-2" class="step-card disabled">
+                            <div class="step-title"><span class="step-index">2</span> Entrega</div>
+                            <label class="order-label" for="delivery-type">Entrega</label>
+                            <select class="order-select" id="delivery-type">
+                                <option value="delivery">Entrega</option>
+                                <option value="pickup">Retirada</option>
+                            </select>
+                            <div id="address-group">
+                                <label class="order-label" for="cep">CEP</label>
+                                <input class="order-input" type="text" id="cep" placeholder="00000-000" inputmode="numeric" autocomplete="postal-code">
+                                <div id="cep-result" class="form-feedback"></div>
+                                <div class="form-stack">
+                                    <div>
+                                        <label class="order-label" for="address-street">Logradouro</label>
+                                        <input class="order-input" type="text" id="address-street" placeholder="Rua / Avenida">
+                                    </div>
+                                    <div class="form-grid-2">
+                                        <div>
+                                            <label class="order-label" for="address-neighborhood">Bairro</label>
+                                            <input class="order-input" type="text" id="address-neighborhood" placeholder="Bairro">
+                                        </div>
+                                        <div>
+                                            <label class="order-label" for="address-city">Cidade</label>
+                                            <input class="order-input" type="text" id="address-city" placeholder="Cidade">
+                                        </div>
+                                    </div>
+                                    <div class="form-grid-2">
+                                        <div>
+                                            <label class="order-label" for="address-uf">UF</label>
+                                            <input class="order-input input-uppercase" type="text" id="address-uf" placeholder="UF" maxlength="2">
+                                        </div>
+                                        <div></div>
+                                    </div>
+                                </div>
+                                <div class="form-grid-2 form-grid-spaced">
+                                    <div>
+                                        <label class="order-label" for="address-number">Número</label>
+                                        <input class="order-input" type="text" id="address-number" placeholder="Nº">
+                                    </div>
+                                    <div>
+                                        <label class="order-label" for="address-complement">Complemento</label>
+                                        <input class="order-input" type="text" id="address-complement" placeholder="Apto, bloco, ref. (opcional)">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="step-footer">
+                                <button id="to-payment-btn" class="order-action">Ir para Pagamento</button>
+                            </div>
+                        </div>
+                        <div id="step-3" class="step-card disabled">
+                            <div class="step-title"><span class="step-index">3</span> Pagamento</div>
+                            <label class="order-label">Forma de pagamento</label>
+                            <div class="payment-options">
+                                <label class="order-select"><input type="radio" name="pm" value="pix" checked> PIX</label>
+                                <label class="order-select"><input type="radio" name="pm" value="card"> Cartão</label>
+                                <label class="order-select"><input type="radio" name="pm" value="money"> Dinheiro</label>
+                            </div>
+                            <div class="step-footer">
+                                <button id="submit-order" class="order-action">Finalizar Pedido</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- RIGHT: Summary -->
+                <div class="order-right">
+                    <div class="order-brand">
+                        <img id="checkout-logo" src="" alt="">
+                        <div>
+                            <div id="checkout-name" class="checkout-name">Loja</div>
+                            <div id="checkout-address" class="checkout-address"></div>
+                        </div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="summary-title">RESUMO</div>
+                        <div class="coupon-row">
+                            <input id="coupon-input" type="text" placeholder="Código do cupom">
+                            <button id="coupon-apply-btn">Adicionar</button>
+                        </div>
+                        <div id="checkout-summary"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Auth Modal -->
+    <div class="modal" id="auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+        <div class="modal-content modal-content-sm">
+            <div class="modal-header">
+                <h2 id="auth-modal-title">Login</h2>
+                <button id="close-auth-modal" class="modal-close" aria-label="Fechar">×</button>
+            </div>
+            <div id="login-form-container" class="modal-body auth-panel">
+                <div class="form-group">
+                    <label for="login-email">E-mail</label>
+                    <input type="email" id="login-email" placeholder="email@exemplo.com">
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Senha</label>
+                    <input type="password" id="login-password" placeholder="Sua senha">
+                </div>
+                <button id="login-btn" class="btn-primary auth-submit">Entrar</button>
+                <div class="google-auth-divider"><span>ou</span></div>
+                <button id="google-login-btn" class="google-signin-btn">
+                    <img class="google-icon" src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google">
+                    Entrar com Google
+                </button>
+                <p class="auth-switch">Não tem conta? <button id="show-register-form" class="auth-switch-btn">Cadastre-se</button></p>
+            </div>
+            <div id="register-form-container" class="modal-body auth-panel auth-panel-hidden">
+                <div class="form-group">
+                    <label for="register-name">Nome</label>
+                    <input type="text" id="register-name" placeholder="Seu nome">
+                </div>
+                <div class="form-group">
+                    <label for="register-email">E-mail</label>
+                    <input type="email" id="register-email" placeholder="email@exemplo.com">
+                </div>
+                <div class="form-group">
+                    <label for="register-phone">Telefone</label>
+                    <input type="tel" id="register-phone" placeholder="(DDD) 99999-9999">
+                </div>
+                <div class="form-group">
+                    <label for="register-password">Senha</label>
+                    <input type="password" id="register-password" placeholder="Crie uma senha">
+                </div>
+                <button id="register-btn" class="btn-primary auth-submit">Cadastrar</button>
+                <p class="auth-switch">Já tem conta? <button id="show-login-form" class="auth-switch-btn">Entrar</button></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- My Orders Modal -->
+    <div class="modal" id="my-orders-modal" role="dialog" aria-modal="true" aria-labelledby="my-orders-title">
+        <div class="modal-content modal-content-md">
+            <div class="modal-header">
+                <h2 id="my-orders-title">Meus Pedidos</h2>
+                <button id="close-my-orders-btn" class="modal-close" aria-label="Fechar">×</button>
+            </div>
+            <div id="my-orders-list" class="modal-body">
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div class="modal" id="confirmation-modal" role="dialog" aria-modal="true" aria-labelledby="confirmation-title">
+        <div class="modal-content modal-content-sm">
+            <div class="modal-header">
+                <h2 id="confirmation-title">Pedido Enviado</h2>
+                <button id="close-confirmation" class="modal-close" aria-label="Fechar">×</button>
+            </div>
+            <div class="modal-body">
+                <p>Seu pedido foi enviado com sucesso! Aguarde a confirmação.</p>
+                <p id="confirmation-details" class="confirmation-details"></p>
+                <button id="new-order-btn" class="btn-primary modal-primary-action">Novo Pedido</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Payment Modal -->
+    <div id="payment-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="payment-title">
+        <div class="modal-content modal-content-payment">
+            <div class="modal-header">
+                <h2 id="payment-title">Pagamento</h2>
+                <button id="close-payment" class="modal-close" aria-label="Fechar">&times;</button>
+            </div>
+            <div id="payment-body" class="modal-body">
+                <div id="pix-section" class="payment-panel payment-panel-centered">
+                    <p>Escaneie o QR Code para pagar com PIX.</p>
+                    <img id="pix-qr-img" src="" alt="QR Code PIX">
+                    <p id="pix-status">Aguardando pagamento...</p>
+                    <a id="pix-ticket-link" class="payment-ticket" href="#" target="_blank" rel="noopener">Abrir comprovante</a>
+                </div>
+                <div id="card-section" class="payment-panel">
+                    <div id="card-payment-brick-container"></div>
+                    <div id="card-status-screen-container" style="display:none;"></div>
+                    <p id="card-status"></p>
+                </div>
+                <div id="payment-unavailable" class="payment-panel">
+                    <p>Pagamento online indisponível no momento. Seu pedido foi enviado e poderá ser pago na entrega/retirada.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header">
+            <div>
+                <span class="cart-header-kicker" data-editable="cart.kicker">Seu pedido</span>
+                <h3><span data-editable="cart.title">Carrinho</span> <small id="cart-title-count">0 itens</small></h3>
+            </div>
+            <button class="modal-close" onclick="toggleCart()" aria-label="Fechar carrinho">×</button>
+        </div>
+        <div class="cart-items" id="cart-items">
+            <p class="cart-empty">
+                Seu carrinho está vazio
+            </p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span data-editable="cart.totalLabel">Total:</span>
+                <span id="cart-total">R$ 0,00</span>
+            </div>
+            <button class="checkout-btn" onclick="checkout()"><span data-editable="cart.checkout">Finalizar Pedido</span></button>
+            <div class="cart-assurance">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="5" y="10" width="14" height="10" rx="2"/>
+                    <path d="M8 10V7a4 4 0 0 1 8 0v3"/>
+                </svg>
+                <span data-editable="cart.assurance">Checkout seguro e dados protegidos</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4 data-editable="footer.store.title">Loja</h4>
+                <ul>
+                    <li><a id="footer-link-about" href="#sobre" data-editable="footer.store.about">Sobre Nós</a></li>
+                    <li><a id="footer-link-contact" href="#contato" data-editable="footer.store.contact">Contato</a></li>
+                    <li><a id="footer-link-blog" href="#" data-editable="footer.store.blog">Blog</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4 data-editable="footer.help.title">Ajuda</h4>
+                <ul>
+                    <li><a id="footer-link-tracking" href="#" data-editable="footer.help.tracking">Rastreamento</a></li>
+                    <li><a id="footer-link-returns" href="#" data-editable="footer.help.returns">Devoluções</a></li>
+                    <li><a id="footer-link-faq" href="#" data-editable="footer.help.faq">FAQ</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4 data-editable="footer.legal.title">Legal</h4>
+                <ul>
+                    <li><a id="footer-link-terms" href="#" data-editable="footer.legal.terms">Termos</a></li>
+                    <li><a id="footer-link-privacy" href="#" data-editable="footer.legal.privacy">Privacidade</a></li>
+                    <li><a id="footer-link-cookies" href="#" data-editable="footer.legal.cookies">Cookies</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4 data-editable="footer.social.title">Redes Sociais</h4>
+                <ul>
+                    <li><a id="social-instagram" href="#" data-editable="footer.social.instagram">Instagram</a></li>
+                    <li><a id="social-facebook" href="#" data-editable="footer.social.facebook">Facebook</a></li>
+                    <li><a id="social-twitter" href="#" data-editable="footer.social.twitter">Twitter</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© <span id="footer-year"></span> <span id="footer-store-name">Loja Online</span></span>
+            <div class="footer-confidence">
+                <span data-editable="footer.confidence.secure">Compra segura</span>
+                <span data-editable="footer.confidence.service">Atendimento direto</span>
+                <span data-editable="footer.confidence.protected">Ambiente protegido</span>
+            </div>
+        </div>
+    </footer>
+
+    <div class="overlay" id="overlay" onclick="closeAll()"></div>
+    <div class="toast" id="toast"></div>
+    <button id="product-sticky-cta" class="product-sticky-cta" type="button" hidden>
+        <svg viewBox="0 0 24 24" role="img" aria-hidden="true">
+            <path d="M7 8V7a5 5 0 0 1 10 0v1h3.5a.5.5 0 0 1 .49.61l-2 9.5A2.5 2.5 0 0 1 16.53 20H7.47a2.5 2.5 0 0 1-2.46-1.89l-2-9.5A.5.5 0 0 1 3.5 8zm1.5 0h7V7a3.5 3.5 0 0 0-7 0zM6.28 18.53a1 1 0 0 0 .97.77h9.08a1 1 0 0 0 .97-.77L19.1 9.5H4.9zM9 22a1 1 0 1 1-2 0 1 1 0 0 1 2 0zm8 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0z" fill="currentColor"></path>
+        </svg>
+        <span data-editable="product.stickyCta">Comprar agora</span>
+    </button>
+
+    <button id="install-pwa-btn" onclick="handlePWAInstall()"><span data-editable="pwa.install">Instalar App</span></button>
+
+    <button class="back-to-top" id="back-to-top" type="button" aria-label="Voltar ao topo">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 14 6-6 6 6"/></svg>
+    </button>
+
+    <button class="support-toggle" id="support-toggle" type="button" onclick="openClose()" aria-expanded="false" aria-label="Abrir suporte">
+        <svg viewBox="0 0 611.932 611.932" role="presentation" aria-hidden="true">
+            <path d="M559.017,210.569H422.774V100.102c0-28.708-23.594-52.301-52.301-52.301H52.301C23.594,47.801,0,71.394,0,100.102v191.476c0,28.708,23.594,52.301,52.301,52.301h30.958l39.004,52.301c2.182,3.682,6.614,5.182,11.047,5.182s8.115-2.182,11.047-5.182l39.004-52.301h5.864v110.467c0,28.708,23.594,52.301,52.301,52.301H428.57l39.004,52.301c2.182,3.682,6.614,5.182,11.047,5.182s8.115-2.182,11.047-5.182l39.004-52.301h30.958c28.708,0,52.301-23.594,52.301-52.301V262.87C612,234.094,588.475,210.569,559.017,210.569z"></path>
+        </svg>
+        <span class="support-label" data-editable="support.label">Precisa de ajuda?</span>
+    </button>
+    <div class="support-popup" id="support-popup">
+        <div class="support-header">
+            <svg viewBox="0 0 611.932 611.932" role="presentation" aria-hidden="true">
+                <path d="M559.017,210.569H422.774V100.102c0-28.708-23.594-52.301-52.301-52.301H52.301C23.594,47.801,0,71.394,0,100.102v191.476c0,28.708,23.594,52.301,52.301,52.301h30.958l39.004,52.301c2.182,3.682,6.614,5.182,11.047,5.182s8.115-2.182,11.047-5.182l39.004-52.301h5.864v110.467c0,28.708,23.594,52.301,52.301,52.301H428.57l39.004,52.301c2.182,3.682,6.614,5.182,11.047,5.182s8.115-2.182,11.047-5.182l39.004-52.301h30.958c28.708,0,52.301-23.594,52.301-52.301V262.87C612,234.094,588.475,210.569,559.017,210.569z"></path>
+            </svg>
+            <div class="support-header-b">
+                <strong data-editable="support.title">Precisa de ajuda?</strong>
+                <span data-editable="support.subtitle">Fale com um de nossos atendentes</span>
+            </div>
+            <div class="support-close" onclick="openClose(false);">
+                <svg viewBox="0 0 492 492" role="presentation" aria-hidden="true">
+                    <path d="m300.19 246 183.95-183.96c5.06-5.064 7.852-11.82 7.86-19.024 0-7.208-2.792-13.972-7.86-19.028l-16.12-16.116c-5.068-5.076-11.824-7.856-19.036-7.856-7.2 0-13.956 2.78-19.024 7.856l-183.95 183.95-183.96-183.95c-5.06-5.076-11.82-7.856-19.028-7.856-7.2 0-13.96 2.78-19.02 7.856l-16.128 16.116c-10.496 10.496-10.496 27.568 0 38.052l183.96 183.96-183.96 183.95c-5.064 5.072-7.852 11.828-7.852 19.032s2.788 13.96 7.852 19.028l16.124 16.116c5.06 5.072 11.824 7.856 19.02 7.856 7.208 0 13.968-2.784 19.028-7.856l183.96-183.95 183.95 183.95c5.068 5.072 11.824 7.856 19.024 7.856h8e-3c7.204 0 13.96-2.784 19.028-7.856l16.12-16.116c5.06-5.064 7.852-11.824 7.852-19.028s-2.792-13.96-7.852-19.028l-183.95-183.96z"></path>
+                </svg>
+            </div>
+        </div>
+        <div class="support-content">
+            <div class="service-content">
+                <div class="a-block ct">
+                    <div class="title-contact">
+                        <svg viewBox="0 0 512 512.00052" role="presentation" aria-hidden="true"><path d="m379.18 287.94c-19.219 19.242-49.238 49.293-74.375 74.605-29.879-19.559-56.887-41.141-78.605-62.859-26.82-26.82-60.359-65.008-78.484-92.059 23.012-22.848 53.105-52.902 75.188-74.965l-132.66-132.66-66.191 65-0.097657 0.097656c-18.523 18.523-26.367 43.809-23.312 75.152 9.7695 100.23 132.33 245.4 240.68 318.11 62.727 42.098 152.89 81.066 206.21 27.734 38.719-38.715 53.52-54.488 54.133-55.141l9.9297-10.602zm47.125 176.93c-40.371 40.367-120.43 0.66016-168.26-31.438-100.54-67.477-218.71-205.67-227.52-296.1-2.1406-21.945 2.7773-39.094 14.613-50.961l44.918-44.109 90.379 90.383c-45.836 45.766-59.645 59.406-70.625 70.277l5.8242 10.039c17.688 30.469 58.711 77.316 89.344 107.95 33.602 33.602 68.094 57.324 104.16 79.898l8.4492-8.5273c18.539-18.707 45.48-45.719 61.609-61.875l90.504 90.504c-8.3828 8.6523-22.387 22.949-43.391 43.957z"></path></svg>
+                        <span data-editable="support.phone.title">Telefone:</span>
+                    </div>
+                    <a id="support-phone-link" href="tel:55(11) 99999-9999" target="_blank" rel="noopener">
+                        <div class="a-block-cont">
+                            <span data-editable="support.phone.number">(11) 99999-9999</span>
+                            <strong data-editable="support.phone.caption">Capitais e regiões metropolitanas</strong>
+                        </div>
+                    </a>
+                </div>
+                <div class="a-block cw">
+                    <div class="title-contact">
+                        <svg viewBox="0 0 512 512" role="presentation" aria-hidden="true"><path d="m435.92 74.352c-48.098-47.918-112.08-74.324-180.18-74.352-67.945 0-132.03 26.383-180.45 74.289-48.5 47.988-75.234 111.76-75.297 179.34v0.125c0.0078125 40.902 10.754 82.164 31.152 119.83l-30.453 138.42 140.01-31.848c35.461 17.871 75.027 27.293 114.93 27.309h0.10156c67.934 0 132.02-26.387 180.44-74.297 48.543-48.027 75.289-111.72 75.32-179.34 0.019532-67.145-26.82-130.88-75.586-179.47zm-180.18 393.15h-0.089844c-35.832-0.015625-71.336-9.0117-102.67-26.023l-6.6211-3.5938-93.102 21.176 20.223-91.906-3.8984-6.7227c-19.383-33.426-29.625-70.324-29.625-106.72 0.074218-117.8 96.863-213.75 215.77-213.75 57.445 0.023437 111.42 22.293 151.98 62.699 41.176 41.031 63.844 94.711 63.824 151.15-0.046875 117.83-96.855 213.69-215.8 213.69z"></path><path d="m186.15 141.86h-11.211c-3.9023 0-10.238 1.4609-15.598 7.293-5.3633 5.8359-20.477 19.941-20.477 48.629s20.965 56.406 23.887 60.301c2.9258 3.8906 40.469 64.641 99.93 88.012 49.418 19.422 59.477 15.559 70.199 14.586 10.727-0.96875 34.613-14.102 39.488-27.715s4.875-25.285 3.4141-27.723c-1.4648-2.4297-5.3672-3.8867-11.215-6.8008-5.8516-2.918-34.523-17.262-39.887-19.211-5.3633-1.9414-9.2617-2.9141-13.164 2.9258-3.9023 5.8281-15.391 19.312-18.805 23.203-3.4102 3.8945-6.8242 4.3828-12.676 1.4648-5.8516-2.9258-24.5-9.1914-46.848-29.051-17.395-15.457-29.465-35.168-32.879-41.004-3.4102-5.832-0.36328-8.9883 2.5703-11.898 2.6289-2.6094 6.1797-6.1797 9.1055-9.582 2.9219-3.4062 3.7539-5.8359 5.707-9.7266 1.9492-3.8906 0.97266-7.2969-0.48828-10.211-1.4648-2.918-12.691-31.75-17.895-43.281h0.003906c-4.3828-9.7109-8.9961-10.039-13.164-10.211z"></path></svg>
+                        <span data-editable="support.whatsapp.title">Whatsapp:</span>
+                    </div>
+                    <a id="support-whatsapp-link" href="https://wa.me/5511999999999?text=Olá%20vim%20da%20sua%20loja!" target="_blank" rel="noopener">
+                        <div class="a-block-cont">
+                            <span data-editable="support.whatsapp.number">(11) 99999-9999</span>
+                            <strong data-editable="support.whatsapp.name">Luana</strong>
+                        </div>
+                    </a>
+                </div>
+                <div class="a-block ce">
+                    <div class="title-contact">
+                        <svg viewBox="0 0 479.058 479.058" role="presentation" aria-hidden="true"><path d="M434.15 59.882H44.92c-24.766 0-44.912 20.146-44.912 44.912v269.47c0 24.766 20.146 44.912 44.912 44.912h389.23c24.766 0 44.912-20.146 44.912-44.912v-269.47c0-24.766-20.146-44.912-44.912-44.912zM50.869 89.823h318.172c13.979 0 25.025 11.047 25.025 25.026v124.446c0 13.979-11.047 25.026-25.025 25.026H202.523l-26.458 35.477-26.458-35.477H50.869c-13.979 0-25.026-11.047-25.026-25.026v-124.446c0-13.979 11.047-25.026 25.026-25.026zm389.23 330.36H241.595c-13.979 0-25.026-11.047-25.026-25.026V343.879h153.904a44.8 44.8 0 0 0 27.958-8.115h103.102c7.364 0 13.229-5.864 13.229-13.229s-5.864-13.229-13.229-13.229h-81.009c2.182-5.182 2.932-11.047 2.932-17.661V238.594h136.242c13.979 0 25.026 11.047 25.026 25.026v190.726c0 13.979-11.047 25.026-25.026 25.026z"></path></svg>
+                        <span data-editable="support.email.title">E-mail:</span>
+                    </div>
+                    <a id="support-email-link" href="mailto:contato@sualoja.com" target="_blank" rel="noopener">
+                        <div class="a-block-cont">
+                            <span data-editable="support.email.address">contato@sualoja.com</span>
+                        </div>
+                    </a>
+                </div>
+                <div class="a-block ha">
+                    <div class="title-contact">
+                        <svg viewBox="0 0 512 512" role="presentation" aria-hidden="true"><path d="m256 0c-141.16 0-256 114.84-256 256s114.84 256 256 256c141.16 0 256-114.84 256-256s-114.84-256-256-256zm0 474.63c-120.55 0-218.63-98.078-218.63-218.63s98.078-218.63 218.63-218.63 218.63 98.077 218.63 218.62c0 120.56-98.078 218.63-218.63 218.63z"></path><path d="m343.2 256h-80.973v-112.12c0-10.321-8.365-18.686-18.686-18.686s-18.686 8.365-18.686 18.686v130.8c0 10.321 8.365 18.686 18.686 18.686h99.659c10.321 0 18.686-8.365 18.686-18.686s-8.365-18.686-18.686-18.686z"></path></svg>
+                        <span data-editable="support.hours.title">Horário de atendimento:</span>
+                    </div>
+                    <div class="a-block-cont">
+                        <span data-editable="support.hours.line1">Seg a sex das 10h às 18h</span>
+                        <span data-editable="support.hours.line2">Sab das 10h às 14h</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="/config.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+    <script src="https://sdk.mercadopago.com/js/v2"></script>
+    <script src="https://www.mercadopago.com/v2/security.js" view="checkout"></script>
+    <script src="/loja.js?v=25"></script>
+</body>
+</html>

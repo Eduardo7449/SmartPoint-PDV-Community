@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SmartPoint Admin</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-mark">SP</span>
+        <div>
+          <strong>SmartPoint Admin</strong>
+          <small>Monitoramento local</small>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <label for="searchInput">Buscar estabelecimento</label>
+        <input id="searchInput" class="field" placeholder="Nome, CNPJ, telefone ou UID">
+      </div>
+
+      <div class="sidebar-section">
+        <label for="statusFilter">Status</label>
+        <select id="statusFilter" class="field">
+          <option value="all">Todos</option>
+          <option value="trial_active">Teste gratis</option>
+          <option value="paid_active">Assinatura ativa</option>
+          <option value="expired">Expirado</option>
+          <option value="unknown">Sem status</option>
+        </select>
+      </div>
+
+      <button id="refreshBtn" class="btn secondary" type="button">Atualizar</button>
+      <div id="localInfo" class="local-info"></div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Dashboard administrativa</p>
+          <h1>Estabelecimentos</h1>
+        </div>
+        <div id="statusMessage" class="status-message">Carregando...</div>
+      </header>
+
+      <section class="metrics-grid">
+        <article class="metric-card">
+          <span>Total</span>
+          <strong id="totalEstablishments">0</strong>
+        </article>
+        <article class="metric-card">
+          <span>Teste gratis</span>
+          <strong id="trialActive">0</strong>
+        </article>
+        <article class="metric-card">
+          <span>Teste acabando</span>
+          <strong id="endingSoon">0</strong>
+        </article>
+        <article class="metric-card">
+          <span>Expirados</span>
+          <strong id="trialExpired">0</strong>
+        </article>
+        <article class="metric-card">
+          <span>Assinatura ativa</span>
+          <strong id="paidActive">0</strong>
+        </article>
+      </section>
+
+      <section id="globalMetricsGrid" class="metrics-grid metrics-grid-dense"></section>
+
+      <section class="content-grid">
+        <div class="panel establishments-panel">
+          <div class="panel-title">
+            <h2>Estabelecimentos cadastrados</h2>
+            <span id="establishmentsCount">0</span>
+          </div>
+          <div id="establishmentsList" class="establishments-list"></div>
+        </div>
+
+        <div class="panel detail-panel">
+          <div id="emptyState" class="empty-state">
+            Selecione um estabelecimento para ver metricas e cadastros.
+          </div>
+
+          <div id="detailContent" class="hidden">
+            <div class="detail-header">
+              <div>
+                <p id="detailOwner" class="mono small"></p>
+                <h2 id="detailName">-</h2>
+                <p id="detailMeta" class="muted"></p>
+              </div>
+              <span id="detailStatus" class="chip">-</span>
+            </div>
+
+            <div class="detail-metrics">
+              <article>
+                <span>Vendas hoje</span>
+                <strong id="salesToday">R$ 0,00</strong>
+              </article>
+              <article>
+                <span>Vendas 30 dias</span>
+                <strong id="salesPeriod">R$ 0,00</strong>
+              </article>
+              <article>
+                <span>Qtd. vendas 30d</span>
+                <strong id="salesCount">0</strong>
+              </article>
+              <article>
+                <span>Ticket medio 30d</span>
+                <strong id="averageTicket">R$ 0,00</strong>
+              </article>
+            </div>
+
+            <div id="countsGrid" class="counts-grid"></div>
+
+            <div id="advancedMetrics" class="advanced-metrics"></div>
+
+            <div class="split">
+              <section>
+                <div class="section-title">Mais vendidos</div>
+                <div id="topProducts" class="compact-list"></div>
+              </section>
+              <section>
+                <div class="section-title">Vendas recentes</div>
+                <div id="recentSales" class="compact-list"></div>
+              </section>
+            </div>
+
+            <div class="split">
+              <section>
+                <div class="section-title">Formas de pagamento</div>
+                <div id="paymentMethods" class="compact-list"></div>
+              </section>
+              <section>
+                <div class="section-title">Vendas por dia</div>
+                <div id="dailySales" class="compact-list"></div>
+              </section>
+            </div>
+
+            <div class="data-toolbar">
+              <div>
+                <label for="collectionSelect">Ver cadastros</label>
+                <select id="collectionSelect" class="field"></select>
+              </div>
+              <button id="loadCollectionBtn" class="btn" type="button">Carregar dados</button>
+            </div>
+
+            <div id="dataTableWrap" class="table-wrap"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
